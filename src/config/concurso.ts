@@ -88,8 +88,14 @@ export const LIMITE_POR_CEDULA = 5;
 /** Horas que se conserva el borrador del formulario en el dispositivo. */
 export const BORRADOR_HORAS = 24;
 
-/** TODO: versión de las bases que acepta cada participante. Se actualiza al publicar /bases. */
-export const VERSION_BASES = 'borrador-2026-12';
+/**
+ * Fecha de la versión vigente de /bases y /privacidad. Queda guardada en cada postulación:
+ * cámbiala cada vez que cambie el texto de src/content/documentos o un dato que aparezca en él.
+ */
+export const VERSION_BASES = '2026-12-14';
+
+/** Día en que se borran los datos personales y los archivos: un año después de la gala. */
+export const FIN_CONSERVACION = '2028-01-04T00:00:00-05:00';
 
 /** Palabras que abarca el medidor de extensión de punta a punta. */
 export const ESCALA_MEDIDOR = {

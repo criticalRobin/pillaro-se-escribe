@@ -3,6 +3,7 @@
   "concurso": "Concurso de Literatura y Tradición sobre la Diablada Pillareña",
   "lema": "¡Porque nuestras tradiciones también se escriben!",
   "lugar": "Cantón Santiago de Píllaro, Tungurahua, Ecuador.",
+  "bases": "Ver las bases",
   "participante": {
     "asunto": "Recibimos tu obra · {codigo}",
     "titulo": "¡Hola, {nombre}! Recibimos tu obra.",

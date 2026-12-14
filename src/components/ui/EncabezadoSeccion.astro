@@ -6,6 +6,8 @@ interface Props {
   titulo: string;
   /** Nombre del borde en recortes.css, sin el prefijo `recorte-`. */
   recorte: string;
+  /** El título de una página completa es de nivel 1. */
+  nivel?: 1 | 2;
   centrado?: boolean;
   /** Para secciones de fondo vino. */
   oscuro?: boolean;
@@ -18,17 +20,19 @@ const {
   etiqueta,
   titulo,
   recorte,
+  nivel = 2,
   centrado = false,
   oscuro = false,
   pegado = false,
 } = Astro.props;
+const Titulo = `h${nivel}` as const;
 ---
 
 <div class:list={['encabezado-seccion', { centrado, oscuro, pegado }]}>
   <p class="etiqueta">{etiqueta}</p>
-  <h2 {id} class:list={['titulo', `recorte-${recorte}`]}>
+  <Titulo {id} class:list={['titulo', `recorte-${recorte}`]}>
     {titulo}
-  </h2>
+  </Titulo>
   <slot />
 </div>
 

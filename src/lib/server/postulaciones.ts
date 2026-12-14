@@ -25,6 +25,8 @@ export interface Servicios {
   base: BaseDatos;
   archivos: Archivos;
   correo: Correo;
+  /** Dirección del sitio publicado, para los enlaces de los correos. */
+  sitio: string | null;
   esHumano(codigo: string, ip: string): Promise<boolean>;
   hash(valor: string): string;
   ahora(): number;
@@ -115,7 +117,7 @@ interface PorConfirmar {
 
 export async function confirmar(
   entrada: unknown,
-  { base, archivos, correo, hash }: Servicios,
+  { base, archivos, correo, sitio, hash }: Servicios,
 ): Promise<RespuestaConfirmar> {
   const { data } = entradaConfirmar.safeParse(entrada);
   if (!data) return { ok: false, error: 'vencida' };
@@ -131,7 +133,7 @@ export async function confirmar(
     ok: true,
     codigo,
     confirmadoEn: new Date(confirmadoEn).toISOString(),
-    correoEnviado: await avisarRecepcion(id, { base, correo }),
+    correoEnviado: await avisarRecepcion(id, { base, correo, sitio }),
   });
   if (!fila.pendiente && fila.codigo && fila.confirmado_en) {
     return recibida(fila.codigo, fila.confirmado_en);

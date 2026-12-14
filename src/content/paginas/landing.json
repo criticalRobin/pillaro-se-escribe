@@ -221,6 +221,12 @@
     "titulo": "Resolvemos tus dudas",
     "otra": "¿Otra pregunta? Escríbenos a"
   },
+  "documento": {
+    "indice": "En esta página",
+    "version": "Versión del {fecha}",
+    "imprimir": "Imprimir o guardar en PDF",
+    "porConfirmar": "por confirmar"
+  },
   "pie": {
     "descripcion": "Concurso de Literatura y Tradición sobre la Diablada Pillareña. Cantón Santiago de Píllaro, Tungurahua, Ecuador.",
     "contacto": "Contacto",

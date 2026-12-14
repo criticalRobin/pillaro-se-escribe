@@ -1,0 +1,310 @@
+---
+/** Página de texto largo: índice, texto e impresión. Usa las piezas de la portada. */
+import { getCollection, getEntry, render } from 'astro:content';
+import BarraMovil from '@/components/landing/BarraMovil.astro';
+import Encabezado from '@/components/landing/Encabezado.astro';
+import Pie from '@/components/landing/Pie.astro';
+import Cenefa from '@/components/ui/Cenefa.astro';
+import CenefaDefiniciones from '@/components/ui/CenefaDefiniciones.astro';
+import EncabezadoSeccion from '@/components/ui/EncabezadoSeccion.astro';
+import Icono from '@/components/ui/Icono.astro';
+import { VERSION_BASES } from '@/config/concurso';
+import { datosDocumento } from '@/lib/documentos';
+import { fechaLarga } from '@/lib/fechas/formato';
+import { rellenar } from '@/lib/texto';
+import Base from './Base.astro';
+
+interface Props {
+  id: 'bases' | 'privacidad';
+}
+
+const { id } = Astro.props;
+const landing = await getEntry('paginas', 'landing');
+const documento = await getEntry('documentos', id);
+if (!landing || !documento?.rendered) throw new Error(`Falta el contenido de /${id}`);
+
+const textos = landing.data;
+const { etiqueta, titulo, descripcion, entrada } = documento.data;
+const organizadoras = (await getCollection('organizadoras'))
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .map(({ data }) => data.nombre);
+
+const contenido = rellenar(
+  documento.rendered.html,
+  datosDocumento(organizadoras, textos.documento.porConfirmar),
+);
+const { headings } = await render(documento);
+const secciones = headings.filter(({ depth }) => depth === 2);
+const version = rellenar(textos.documento.version, {
+  fecha: fechaLarga(`${VERSION_BASES}T12:00:00-05:00`),
+});
+---
+
+<Base titulo={`${titulo} · ${textos.marca.nombre}`} {descripcion}>
+  <CenefaDefiniciones />
+  <div class="solo-pantalla">
+    <Encabezado {textos} raiz="/" />
+  </div>
+  <main class="contenedor">
+    <EncabezadoSeccion
+      id="titulo-documento"
+      nivel={1}
+      recorte="h2-preguntas"
+      pegado
+      {etiqueta}
+      {titulo}
+    >
+      <p class="entradilla">{entrada}</p>
+      <div class="datos">
+        <p class="version">{version}</p>
+        <button class="boton boton-secundario boton-chico imprimir solo-pantalla" type="button">
+          <Icono nombre="documento" tamano={18} grosor={2} />
+          {textos.documento.imprimir}
+        </button>
+      </div>
+    </EncabezadoSeccion>
+
+    <div class="columnas">
+      <nav class="indice solo-pantalla" aria-label={textos.documento.indice}>
+        <details open>
+          <summary>
+            {textos.documento.indice}
+            <Icono nombre="desplegar" tamano={20} grosor={2.25} class="flecha" />
+          </summary>
+          <ul>
+            {secciones.map(({ slug, text }) => (
+              <li>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </nav>
+      <article class="texto" set:html={contenido} />
+    </div>
+  </main>
+  <div class="solo-pantalla">
+    <Cenefa fondo="vino" />
+    <Pie {textos} raiz="/" />
+  </div>
+  <div class="solo-pantalla">
+    <BarraMovil {textos} />
+  </div>
+</Base>
+
+<script>
+  document.querySelector('.imprimir')?.addEventListener('click', () => window.print());
+
+  // En el celular el índice empieza cerrado, para que el texto quede a la vista.
+  const indice = document.querySelector<HTMLDetailsElement>('.indice details');
+  if (indice && matchMedia('(max-width: 1023px)').matches) indice.open = false;
+</script>
+
+<style>
+  /* Sin caja propia, el encabezado y la barra siguen fijos respecto de la página. */
+  .solo-pantalla:not(.boton, .indice) {
+    display: contents;
+  }
+
+  main {
+    padding-top: var(--esp-64);
+    padding-bottom: var(--seccion-y);
+  }
+
+  .datos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-12) var(--esp-24);
+  }
+
+  .version {
+    color: var(--color-ocre);
+    font-weight: 600;
+  }
+
+  .columnas {
+    display: grid;
+    grid-template-columns: minmax(0, var(--ancho-indice)) minmax(0, var(--ancho-texto));
+    align-items: start;
+    gap: var(--esp-64);
+    margin-top: var(--esp-48);
+  }
+
+  .indice {
+    position: sticky;
+    top: calc(var(--alto-encabezado) + var(--esp-24));
+    max-height: calc(100dvh - var(--alto-encabezado) - var(--esp-48));
+    overflow-y: auto;
+    border-radius: var(--radio-18);
+    background: var(--color-pergamino);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--toque-grande);
+    padding: var(--esp-12) var(--esp-20);
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-15);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible,
+  .indice a:focus-visible {
+    outline-offset: calc(-1 * var(--foco-separacion));
+  }
+
+  details[open] :global(.flecha) {
+    transform: rotate(180deg);
+  }
+
+  .indice ul {
+    padding: 0 var(--esp-12) var(--esp-16);
+  }
+
+  .indice a {
+    display: flex;
+    align-items: center;
+    min-height: var(--toque);
+    padding: var(--esp-6) var(--esp-8);
+    color: var(--color-tinta);
+    font-size: var(--texto-16);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .indice a:hover {
+    color: var(--color-vino);
+    text-decoration: underline;
+  }
+
+  /* El texto llega como HTML desde el Markdown: por eso los estilos van con :global. */
+  .texto :global(h2) {
+    margin-top: var(--esp-56);
+    padding-bottom: var(--esp-10);
+    border-bottom: var(--borde-grueso) solid var(--color-ambar);
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-26);
+    line-height: 1.25;
+    scroll-margin-top: var(--esp-24);
+  }
+
+  .texto :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .texto :global(h3) {
+    margin-top: var(--esp-30);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-18);
+    line-height: 1.3;
+  }
+
+  .texto :global(p),
+  .texto :global(ul),
+  .texto :global(ol) {
+    margin-top: var(--esp-14);
+  }
+
+  .texto :global(h3 + *) {
+    margin-top: var(--esp-8);
+  }
+
+  .texto :global(ul),
+  .texto :global(ol) {
+    padding-left: var(--esp-24);
+  }
+
+  .texto :global(ul) {
+    list-style: disc;
+  }
+
+  .texto :global(ol) {
+    list-style: decimal;
+  }
+
+  .texto :global(li) {
+    margin-top: var(--esp-6);
+    padding-left: var(--esp-4);
+  }
+
+  .texto :global(li::marker) {
+    color: var(--color-vino);
+    font-weight: 600;
+  }
+
+  .texto :global(a) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1023px) {
+    .columnas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--esp-36);
+      margin-top: var(--esp-32);
+    }
+
+    .indice {
+      position: static;
+      max-height: none;
+    }
+
+    .texto {
+      max-width: var(--ancho-texto);
+    }
+  }
+
+  @media (max-width: 760px) {
+    main {
+      padding-top: var(--esp-36);
+    }
+
+    .texto :global(h2) {
+      margin-top: var(--esp-44);
+      font-size: var(--texto-22);
+    }
+  }
+
+  @media print {
+    .solo-pantalla,
+    .solo-pantalla:not(.boton, .indice) {
+      display: none;
+    }
+
+    main {
+      max-width: none;
+      padding: 0;
+    }
+
+    .columnas {
+      display: block;
+      margin-top: var(--esp-24);
+    }
+
+    .texto {
+      max-width: none;
+    }
+
+    .texto :global(h2),
+    .texto :global(h3) {
+      break-after: avoid;
+    }
+
+    .texto :global(li) {
+      break-inside: avoid;
+    }
+  }
+</style>

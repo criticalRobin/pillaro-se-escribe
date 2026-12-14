@@ -43,6 +43,8 @@ interface Contenido {
   obra: Par[];
   definitivo: string;
   fechas: Par[];
+  /** Sin la dirección del sitio no hay botón. */
+  bases: string | null;
   dudas: string | null;
   motivo: string;
 }
@@ -50,16 +52,29 @@ interface Contenido {
 const primerNombre = (nombres: string): string => nombres.trim().split(/\s+/)[0] ?? '';
 
 /** A quien participa. */
-export function confirmacionParticipante(obra: Obra, nombres: string): Mensaje {
-  return componer('participante', obra, nombres);
+export function confirmacionParticipante(
+  obra: Obra,
+  nombres: string,
+  sitio: string | null,
+): Mensaje {
+  return componer('participante', obra, nombres, sitio);
 }
 
 /** A quien representa a un menor. */
-export function confirmacionRepresentante(obra: Obra, nombres: string): Mensaje {
-  return componer('representante', obra, nombres);
+export function confirmacionRepresentante(
+  obra: Obra,
+  nombres: string,
+  sitio: string | null,
+): Mensaje {
+  return componer('representante', obra, nombres, sitio);
 }
 
-function componer(para: 'participante' | 'representante', obra: Obra, nombres: string): Mensaje {
+function componer(
+  para: 'participante' | 'representante',
+  obra: Obra,
+  nombres: string,
+  sitio: string | null,
+): Mensaje {
   const propios = textos[para];
   const datos = {
     nombre: primerNombre(nombres),
@@ -87,6 +102,7 @@ function componer(para: 'participante' | 'representante', obra: Obra, nombres: s
       [fechasDe('finalistas'), textos.fechas.finalistas],
       [`${fechaLarga(INICIO_GALA)} · ${hora12(INICIO_GALA)}`, textos.fechas.gala],
     ],
+    bases: sitio && `${sitio}/bases`,
     dudas: propios.dudas && rellenar(propios.dudas, datos),
     motivo: propios.motivo,
   };
@@ -113,6 +129,7 @@ function enTexto(c: Contenido): string {
     [`${c.codigoNombre}: ${c.codigo}`, ...c.obra.map(([termino, valor]) => `${termino}: ${valor}`)],
     [c.definitivo],
     [textos.fechas.titulo, ...c.fechas.map(([fecha, etapa]) => `${fecha}: ${etapa}`)],
+    ...(c.bases ? [[`${textos.bases}: ${c.bases}`]] : []),
     ...(c.dudas ? [[c.dudas]] : []),
     [
       textos.lema,
@@ -154,7 +171,9 @@ const enlaceRed = ({ nombre, url }: { nombre: string; url: string }, i: number):
 
 const TABLA = marcado`role="presentation" cellpadding="0" cellspacing="0" border="0"`;
 
-// TODO: agregar el botón "Ver las bases" del diseño cuando exista /bases.
+const botonBases = (enlace: string): Html =>
+  marcado`<table ${TABLA} style="margin: var(--esp-36) auto 0"><tr><td style="background: var(--color-vino); border-radius: var(--radio-pildora)"><a href="${enlace}" style="display: inline-block; padding: var(--esp-16) var(--esp-34); ${TITULOS}; font-weight: 800; font-size: var(--texto-15); letter-spacing: 1px; text-transform: uppercase; color: var(--color-crema); text-decoration: none">${textos.bases}</a></td></tr></table>`;
+
 function enHtml(c: Contenido): Html {
   const pie = estilo`${CUERPO}; font-size: var(--texto-15); color: var(--color-crema)`;
   return marcado`<!doctype html>
@@ -202,7 +221,8 @@ function enHtml(c: Contenido): Html {
 <tr><td class="lado" style="padding: var(--esp-26) var(--esp-40) var(--esp-36)">
   <p style="margin: 0 0 var(--esp-10); ${TITULOS}; font-weight: 800; font-size: var(--texto-13); letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-ocre)">${textos.fechas.titulo}</p>
   <table ${TABLA} width="100%">${c.fechas.map(filaFecha)}</table>
-  ${c.dudas ? marcado`<p style="margin: var(--esp-28) 0 0; ${CUERPO}; font-size: var(--texto-14); line-height: 1.5; color: var(--color-tinta); text-align: center">${c.dudas}</p>` : null}
+  ${c.bases ? botonBases(c.bases) : null}
+  ${c.dudas ? marcado`<p style="margin: ${c.bases ? estilo`var(--esp-18)` : estilo`var(--esp-28)`} 0 0; ${CUERPO}; font-size: var(--texto-14); line-height: 1.5; color: var(--color-tinta); text-align: center">${c.dudas}</p>` : null}
 </td></tr>
 <tr><td class="lado" style="background: var(--color-vino-oscuro); padding: var(--esp-30) var(--esp-40) var(--esp-32); text-align: center">
   <p style="margin: 0; ${MANUSCRITA}; font-size: var(--texto-correo-lema); line-height: 1.3; color: var(--color-crema)">${textos.lema}</p>

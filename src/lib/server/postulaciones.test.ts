@@ -63,6 +63,7 @@ beforeEach(async () => {
     base,
     archivos,
     correo,
+    sitio: 'https://sitio.prueba',
     esHumano: async (codigo) => codigo === 'humano',
     hash: hashConClave('clave-de-prueba'),
     ahora: () => AHORA,

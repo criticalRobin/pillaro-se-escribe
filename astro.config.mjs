@@ -62,6 +62,8 @@ export default defineConfig({
       S3_SECRET_ACCESS_KEY: secreto,
       GMAIL_USER: secretoOpcional,
       GMAIL_APP_PASSWORD: secretoOpcional,
+      // La define Vercel: dominio del sitio publicado, sin https://. En local no existe.
+      VERCEL_PROJECT_PRODUCTION_URL: secretoOpcional,
       HASH_SECRET: secreto,
       CRON_SECRET: secreto,
     },

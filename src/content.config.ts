@@ -121,6 +121,12 @@ const paginas = defineCollection({
         auspiciantes: z.object({ etiqueta: z.string(), texto: z.string(), hueco: z.string() }),
       }),
       preguntas: encabezado.extend({ otra: z.string() }),
+      documento: z.object({
+        indice: z.string(),
+        version: z.string(),
+        imprimir: z.string(),
+        porConfirmar: z.string(),
+      }),
       pie: z.object({
         descripcion: z.string(),
         contacto: z.string(),
@@ -173,4 +179,22 @@ const preguntas = defineCollection({
   schema: z.object({ orden, pregunta: z.string(), respuesta: z.string() }),
 });
 
-export const collections = { paginas, categorias, personajes, organizadoras, preguntas };
+/** Páginas de texto largo: /bases y /privacidad. `{dato}` se llena desde src/lib/documentos.ts. */
+const documentos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/documentos' }),
+  schema: z.object({
+    etiqueta: z.string(),
+    titulo: z.string(),
+    descripcion: z.string(),
+    entrada: z.string(),
+  }),
+});
+
+export const collections = {
+  paginas,
+  categorias,
+  personajes,
+  organizadoras,
+  preguntas,
+  documentos,
+};

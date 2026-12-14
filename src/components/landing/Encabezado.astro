@@ -6,17 +6,22 @@ import Logo from '../ui/Logo.astro';
 
 interface Props {
   textos: CollectionEntry<'paginas'>['data'];
+  /** Fuera de la portada, el menú lleva de vuelta a ella. */
+  raiz?: '' | '/';
 }
 
-const { marca, menu, llamado } = Astro.props.textos;
+const {
+  raiz = '',
+  textos: { marca, menu, llamado },
+} = Astro.props;
 ---
 
 <header class="encabezado">
   <div class="barra">
-    <Logo nombre={marca.nombre} etiqueta={marca.enlaceInicio} />
+    <Logo nombre={marca.nombre} etiqueta={marca.enlaceInicio} href={raiz || undefined} />
     <nav class="menu" aria-label={menu.principal}>
       {menu.enlaces.map(({ texto, ancla }) => (
-        <a href={`#${ancla}`}>{texto}</a>
+        <a href={`${raiz}#${ancla}`}>{texto}</a>
       ))}
     </nav>
     <Boton href="/postular" forma="chico" soloFase="abierta" class="llamado">
@@ -37,7 +42,7 @@ const { marca, menu, llamado } = Astro.props.textos;
   </div>
   <nav class="menu-movil" id="menu-movil" aria-label={menu.movil} hidden>
     {menu.enlaces.map(({ texto, ancla }) => (
-      <a href={`#${ancla}`}>
+      <a href={`${raiz}#${ancla}`}>
         {texto}
         <Icono nombre="flecha" tamano={20} grosor={2} class="flecha" />
       </a>

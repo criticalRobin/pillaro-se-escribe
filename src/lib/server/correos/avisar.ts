@@ -30,7 +30,7 @@ function motivo(error: unknown): string {
 /** Envía los correos que falten. Devuelve si el de quien participa salió. */
 export async function avisarRecepcion(
   id: string,
-  { base, correo }: { base: BaseDatos; correo: Correo },
+  { base, correo, sitio }: { base: BaseDatos; correo: Correo; sitio: string | null },
 ): Promise<boolean> {
   try {
     const reserva = await base.llamar<Reserva | null>('reservar_confirmacion', { p_id: id });
@@ -41,7 +41,7 @@ export async function avisarRecepcion(
       correos.map(async ({ id: p_correo, tipo, para, nombres }) => {
         let falla: string | null = null;
         try {
-          await correo.enviar(para, PLANTILLAS[tipo](obra, nombres));
+          await correo.enviar(para, PLANTILLAS[tipo](obra, nombres, sitio));
         } catch (error) {
           falla = motivo(error);
           console.error(`[correos] ${tipo}: ${falla}`);

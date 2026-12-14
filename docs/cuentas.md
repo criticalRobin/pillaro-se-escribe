@@ -121,6 +121,8 @@ No cambies `HASH_SECRET` con el concurso abierto: las postulaciones a medio subi
 Cuando toque publicar, copia las mismas variables en **Settings → Environment Variables**.
 Las que no empiezan por `PUBLIC_` deben marcarse como sensibles.
 
+El botón "Ver las bases" de los correos usa `VERCEL_PROJECT_PRODUCTION_URL`, que Vercel define sola si en esa misma página está activada la opción de exponer las variables del sistema. Sin ella, el correo sale sin el botón.
+
 La limpieza de cargas abandonadas corre cada hora con Vercel Schedules (`schedules` en `vercel.json`), que está en beta.
 Vercel se identifica con `CRON_SECRET`: sin esa variable, la tarea falla y no borra nada.
 Si el despliegue rechaza esa clave, cámbiala por un cron diario:

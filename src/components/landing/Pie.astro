@@ -6,9 +6,14 @@ import Logo from '../ui/Logo.astro';
 
 interface Props {
   textos: CollectionEntry<'paginas'>['data'];
+  /** Fuera de la portada, el logo lleva de vuelta a ella. */
+  raiz?: '' | '/';
 }
 
-const { marca, pie } = Astro.props.textos;
+const {
+  raiz = '',
+  textos: { marca, pie },
+} = Astro.props;
 const redes = REDES.filter(({ url }) => url !== null);
 ---
 
@@ -16,7 +21,12 @@ const redes = REDES.filter(({ url }) => url !== null);
   <div class="contenedor">
     <div class="columnas">
       <div class="presentacion">
-        <Logo nombre={marca.nombre} etiqueta={marca.enlaceInicio} tono="claro" />
+        <Logo
+          nombre={marca.nombre}
+          etiqueta={marca.enlaceInicio}
+          tono="claro"
+          href={raiz || undefined}
+        />
         <p class="descripcion">{pie.descripcion}</p>
       </div>
       <div>

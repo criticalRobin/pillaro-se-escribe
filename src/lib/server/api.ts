@@ -1,5 +1,5 @@
 /** Piezas comunes de los endpoints. */
-import { HASH_SECRET } from 'astro:env/server';
+import { HASH_SECRET, VERCEL_PROJECT_PRODUCTION_URL } from 'astro:env/server';
 import { conectarS3 } from './archivos';
 import { conectarSupabase } from './base-datos';
 import { conectarGmail } from './correo';
@@ -17,6 +17,7 @@ export function obtenerServicios(): Servicios {
     base: conectarSupabase(),
     archivos: conectarS3(),
     correo: conectarGmail(),
+    sitio: VERCEL_PROJECT_PRODUCTION_URL ? `https://${VERCEL_PROJECT_PRODUCTION_URL}` : null,
     esHumano,
     hash: hashConClave(HASH_SECRET),
     ahora: Date.now,
