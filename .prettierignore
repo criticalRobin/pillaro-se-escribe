@@ -1,0 +1,8 @@
+design/
+docs/
+dist/
+.astro/
+package-lock.json
+CLAUDE.md
+AGENTS.md
+README.md

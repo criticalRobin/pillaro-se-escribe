@@ -9,9 +9,28 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/kaushan-script": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
     "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }
