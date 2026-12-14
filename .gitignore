@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Vercel
 .vercel/
+
+# graphify: mapa del código, se genera en cada máquina
+graphify-out/

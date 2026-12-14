@@ -53,7 +53,7 @@ export const CATEGORIAS = {
 export type IdCategoria = keyof typeof CATEGORIAS;
 
 /** El diseño muestra "pillaro_escribe@gmail.com", pero Gmail no admite guiones bajos. */
-export const CORREO_CONTACTO = 'pillaroseescribe@gmail.com';
+export const CORREO_CONTACTO = 'tite.belen2001@gmail.com';
 
 export const MAPA_TEATRO = 'https://maps.google.com/?q=Teatro+Municipal+de+Pillaro';
 
