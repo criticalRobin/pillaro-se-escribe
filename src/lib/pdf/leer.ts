@@ -1,6 +1,7 @@
 /** Lectura del PDF en el navegador: tamaño, hash, palabras y páginas, antes de subirlo. */
 import { ARCHIVO_MAX_BYTES, PALABRAS_LEGIBLES } from '../../config/concurso';
 import { contarPalabras } from '../validation/extension';
+import { extraerTexto } from './texto';
 
 export type ErrorArchivo = 'no_pdf' | 'pesado' | 'ilegible' | 'lectura';
 
@@ -60,14 +61,7 @@ export async function leerPdf(archivo: File): Promise<ResultadoLectura> {
   const carga = pdfjs.getDocument({ data: new Uint8Array(datos) });
   try {
     const documento = await carga.promise;
-    const textos: string[] = [];
-    for (let n = 1; n <= documento.numPages; n++) {
-      const { items } = await (await documento.getPage(n)).getTextContent();
-      textos.push(
-        items.map((item) => ('str' in item ? item.str + (item.hasEOL ? '\n' : '') : '')).join(''),
-      );
-    }
-    const palabras = contarPalabras(textos.join('\n'));
+    const palabras = contarPalabras(await extraerTexto(documento));
     if (palabras < PALABRAS_LEGIBLES) return { ok: false, error: 'ilegible' };
     return {
       ok: true,

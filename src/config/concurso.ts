@@ -97,3 +97,6 @@ export const ESCALA_MEDIDOR = {
   cuento: 1100,
   reportaje: 1100,
 } as const satisfies Record<IdCategoria, number>;
+
+/** Parecido entre dos obras, de 0 a 1, desde el que se avisa a las organizadoras. */
+export const PARECIDO_MINIMO = 0.6;
