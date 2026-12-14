@@ -16,12 +16,27 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@analogjs/astro-angular": "^3.1.0",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/platform-server": "^22.3.3",
+    "@astrojs/vercel": "^12.0.1",
     "@fontsource/kaushan-script": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/source-sans-3": "^5.3.2",
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@angular/animations": "^22.3.3",
+    "@angular/build": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.3",
+    "@angular/language-service": "^22.3.3",
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",

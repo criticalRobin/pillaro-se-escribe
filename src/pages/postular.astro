@@ -1,0 +1,11 @@
+---
+import { FormularioComponent } from '@/islands/postular/formulario.component';
+import Base from '@/layouts/Base.astro';
+
+// astro check no conoce los inputs de Angular; por eso van como objeto.
+const propiedades = { titulo: 'hola' };
+---
+
+<Base titulo="Postula tu obra" descripcion="x">
+  <FormularioComponent client:load {...propiedades} />
+</Base>
