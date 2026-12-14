@@ -1,0 +1,151 @@
+---
+/**
+ * Cuenta regresiva al cierre de postulaciones y, después, a la gala.
+ * Los números llegan con JavaScript: el sitio es estático y al publicar no se sabe la hora de visita.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['contador'];
+  /** `bloques` para el hero, `linea` para la barra móvil. */
+  forma: 'bloques' | 'linea';
+}
+
+const { textos, forma } = Astro.props;
+const unidades = ['dias', 'horas', 'minutos', 'segundos'] as const;
+const unidadesCortas = ['dias', 'horas', 'minutos'] as const;
+---
+
+<div class:list={['contador', forma]} role="timer" aria-live="off" data-contador>
+  <p class="titulo" data-solo-fase="abierta">
+    {textos.cierre}
+  </p>
+  <p class="titulo" data-solo-fase="cerrada">
+    {textos.gala}
+  </p>
+  {forma === 'bloques' ? (
+    <div class="fila">
+      {unidades.map((unidad) => (
+        <div class="bloque">
+          <span class="numero" data-unidad={unidad}>
+            --
+          </span>
+          <span class="unidad">{textos.unidades[unidad]}</span>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class="resumen">
+      {unidadesCortas.map((unidad) => (
+        <>
+          <span data-unidad={unidad}>--</span> {textos.unidadesCortas[unidad]}{' '}
+        </>
+      ))}
+    </p>
+  )}
+  <slot />
+</div>
+
+<script>
+  import { CIERRE_POSTULACIONES, INICIO_GALA } from '@/config/concurso';
+  import { faseConcurso, tiempoRestante, type TiempoRestante } from '@/lib/fechas/contador';
+
+  const numeros = document.querySelectorAll<HTMLElement>('[data-contador] [data-unidad]');
+
+  function actualizar(): void {
+    const ahora = Date.now();
+    const fase = faseConcurso(ahora, CIERRE_POSTULACIONES, INICIO_GALA);
+    const restante = tiempoRestante(ahora, fase === 'abierta' ? CIERRE_POSTULACIONES : INICIO_GALA);
+
+    document.documentElement.dataset.fase = fase;
+    for (const numero of numeros) {
+      const valor = restante[numero.dataset.unidad as keyof TiempoRestante];
+      if (numero.textContent !== valor) numero.textContent = valor;
+    }
+  }
+
+  actualizar();
+  setInterval(actualizar, 1000);
+</script>
+
+<style>
+  .contador {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .titulo,
+  .unidad {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .bloques {
+    gap: var(--esp-10);
+  }
+
+  .bloques .titulo {
+    color: var(--color-ocre);
+    font-size: var(--texto-14);
+    letter-spacing: 0.12em;
+  }
+
+  .fila {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, var(--contador-bloque)));
+    gap: var(--esp-12);
+  }
+
+  .bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--esp-12) var(--esp-6) var(--esp-10);
+    border-radius: var(--radio-14);
+    background: var(--color-vino);
+    text-align: center;
+  }
+
+  .numero {
+    color: var(--color-crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-contador);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+
+  .unidad,
+  .linea .titulo {
+    color: var(--color-ambar);
+    font-size: var(--texto-contador-unidad);
+    letter-spacing: 0.08em;
+  }
+
+  .linea {
+    font-size: var(--texto-14);
+    line-height: 1.25;
+  }
+
+  .resumen {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+  }
+
+  @media (max-width: 760px) {
+    .bloques {
+      width: 100%;
+    }
+
+    .fila {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--esp-8);
+    }
+
+    .unidad,
+    .linea .titulo {
+      letter-spacing: 0.04em;
+    }
+  }
+</style>

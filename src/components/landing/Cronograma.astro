@@ -1,0 +1,249 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ETAPAS } from '@/config/concurso';
+import { avanceEtapas, estadosEtapas, type Etapa } from '@/lib/fechas/etapas';
+import { diaYMes, rangoCorto } from '@/lib/fechas/formato';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import Icono from '../ui/Icono.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['cronograma'];
+}
+
+const { etiqueta, titulo, porConfirmar, etapaActual, completada, etapas } = Astro.props.textos;
+
+// Estado al momento de publicar. El navegador lo recalcula con la fecha de la visita.
+const estados = estadosEtapas(ETAPAS, Date.now());
+
+function textoFecha({ id, inicio, fin }: Etapa): string {
+  if (inicio === null || fin === null) return porConfirmar;
+  return id === 'gala' ? diaYMes(inicio) : rangoCorto(inicio, fin);
+}
+
+const pasos = ETAPAS.map((etapa, i) => {
+  const texto = etapas.find(({ id }) => id === etapa.id);
+  if (!texto) throw new Error(`Falta el texto de la etapa "${etapa.id}" en landing.json`);
+  return { ...texto, estado: estados[i], fecha: textoFecha(etapa) };
+});
+---
+
+<section class="seccion" id="cronograma" aria-labelledby="titulo-cronograma">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      id="titulo-cronograma"
+      recorte="h2-cronograma"
+      centrado
+      {etiqueta}
+      {titulo}
+    />
+    <ol class="linea" data-cronograma style={`--avance: ${avanceEtapas(estados)}`}>
+      {pasos.map(({ nombre, icono, estado, fecha }) => (
+        <li
+          class="etapa"
+          data-estado={estado}
+          aria-current={estado === 'actual' ? 'step' : undefined}
+        >
+          <span class="punto">
+            <Icono nombre="visto" grosor={2.5} class="icono-hecha" />
+            <Icono nombre={icono} class="icono-etapa" />
+          </span>
+          <div class="texto">
+            <span class="marca">{etapaActual}</span>
+            <span class="fecha">{fecha}</span>
+            <span class="nombre">{nombre}</span>
+            <span class="completada">{completada}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { ETAPAS } from '@/config/concurso';
+  import { avanceEtapas, estadosEtapas } from '@/lib/fechas/etapas';
+
+  const linea = document.querySelector<HTMLElement>('[data-cronograma]');
+
+  if (linea) {
+    const estados = estadosEtapas(ETAPAS, Date.now());
+
+    linea.style.setProperty('--avance', String(avanceEtapas(estados)));
+    linea.querySelectorAll<HTMLElement>('[data-estado]').forEach((etapa, i) => {
+      etapa.dataset.estado = estados[i];
+      if (estados[i] === 'actual') etapa.setAttribute('aria-current', 'step');
+      else etapa.removeAttribute('aria-current');
+    });
+  }
+</script>
+
+<style>
+  .linea {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--esp-16);
+  }
+
+  /* Línea de fondo y, encima, el avance hasta la etapa actual. */
+  .linea::before,
+  .linea::after {
+    content: '';
+    position: absolute;
+    top: var(--esp-22);
+    left: 8%;
+    height: var(--linea-cronograma);
+    border-radius: var(--radio-2);
+  }
+
+  .linea::before {
+    right: 8%;
+    background: var(--color-pergamino);
+  }
+
+  .linea::after {
+    width: min(84%, calc(var(--avance) * 16.8% + 3.2%));
+    background: var(--color-vino);
+  }
+
+  .etapa {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-12);
+    text-align: center;
+  }
+
+  .punto {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--circulo-48);
+    height: var(--circulo-48);
+    border: var(--borde-grueso) solid var(--color-vino);
+    border-radius: var(--radio-circulo);
+    background: var(--color-crema);
+    color: var(--color-vino);
+  }
+
+  .texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-4);
+  }
+
+  .fecha {
+    color: var(--color-ocre);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-13);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nombre {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-17);
+    line-height: 1.25;
+  }
+
+  .completada {
+    font-weight: 600;
+    font-size: var(--texto-14);
+  }
+
+  .marca {
+    display: inline-block;
+    padding: var(--esp-4) var(--esp-10);
+    border-radius: var(--radio-pildora);
+    background: var(--color-rojo-careta);
+    color: var(--color-crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-11);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Cada etapa trae las piezas de todos sus estados; aquí se elige cuáles se ven. */
+  .etapa:not([data-estado='hecha']) .completada,
+  .etapa:not([data-estado='hecha']) :global(.icono-hecha),
+  .etapa[data-estado='hecha'] :global(.icono-etapa),
+  .etapa:not([data-estado='actual']) .marca {
+    display: none;
+  }
+
+  .etapa[data-estado='hecha'] .punto {
+    background: var(--color-vino);
+    color: var(--color-crema);
+  }
+
+  .etapa[data-estado='actual'] .punto {
+    border-color: var(--color-rojo-careta);
+    background: var(--color-rojo-careta);
+    box-shadow: var(--anillo-etapa);
+    color: var(--color-crema);
+  }
+
+  .etapa[data-estado='actual'] :global(.icono-etapa) {
+    stroke-width: 2;
+  }
+
+  .etapa[data-estado='actual'] .texto {
+    margin-top: calc(-1 * var(--esp-4));
+    padding: var(--esp-12) var(--esp-12) var(--esp-14);
+    border-radius: var(--radio-16);
+    background: var(--color-pergamino);
+  }
+
+  .etapa[data-estado='actual'] .fecha {
+    color: var(--color-vino);
+  }
+
+  @media (max-width: 760px) {
+    .linea {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--esp-22);
+    }
+
+    .linea::before,
+    .linea::after {
+      top: var(--esp-8);
+      left: var(--esp-22);
+      width: var(--linea-cronograma);
+    }
+
+    .linea::before {
+      right: auto;
+      bottom: var(--esp-8);
+      height: auto;
+    }
+
+    .linea::after {
+      height: min(calc(100% - var(--esp-16)), calc(var(--avance) * 18.4% + 3.6%));
+    }
+
+    .etapa {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--esp-16);
+      text-align: left;
+    }
+
+    .texto {
+      align-items: flex-start;
+      padding-top: var(--esp-4);
+    }
+
+    .etapa[data-estado='actual'] .texto {
+      flex: 1;
+      margin-top: 0;
+      padding: var(--esp-12) var(--esp-14) var(--esp-14);
+    }
+  }
+</style>

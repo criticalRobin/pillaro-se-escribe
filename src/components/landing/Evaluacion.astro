@@ -1,0 +1,161 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import Icono from '../ui/Icono.astro';
+import Pildora from '../ui/Pildora.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['evaluacion'];
+}
+
+const { etiqueta, titulo, preseleccion, final, fallo } = Astro.props.textos;
+---
+
+<section class="seccion seccion-continua" aria-labelledby="titulo-evaluacion">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      id="titulo-evaluacion"
+      recorte="h2-evaluacion"
+      centrado
+      {etiqueta}
+      {titulo}
+    />
+    <div class="rejilla-2">
+      <div class="etapa">
+        <Pildora>{preseleccion.etiqueta}</Pildora>
+        <p>{preseleccion.texto}</p>
+        <div class="cifras">
+          {preseleccion.cifras.map(({ valor, texto }) => (
+            <div class="cifra">
+              <span class="valor">{valor}</span>
+              <span class="unidad">{texto}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="etapa">
+        <Pildora>{final.etiqueta}</Pildora>
+        <p>{final.texto}</p>
+        <div class="barra" role="img" aria-label={final.barra}>
+          {final.partes.map(({ icono, texto }) => (
+            <div class="parte">
+              <Icono nombre={icono} grosor={2} />
+              {texto}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="cierre">
+      <p class="fallo recorte-fallo">{fallo}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .etapa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--esp-16);
+    padding: var(--esp-34) var(--esp-34) var(--esp-36);
+    border-radius: var(--radio-22);
+    background: var(--color-pergamino);
+  }
+
+  .cifras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-28);
+  }
+
+  .cifra {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+  }
+
+  .valor {
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-cifra);
+    line-height: 1;
+  }
+
+  .unidad {
+    font-weight: 600;
+    font-size: var(--texto-15);
+  }
+
+  .barra {
+    display: flex;
+    width: 100%;
+    height: var(--alto-barra);
+    overflow: hidden;
+    border-radius: var(--radio-14);
+  }
+
+  .parte {
+    display: flex;
+    align-items: center;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-barra);
+  }
+
+  .parte:first-child {
+    gap: var(--esp-10);
+    width: 70%;
+    padding: 0 var(--esp-18);
+    background: var(--color-vino);
+    color: var(--color-crema);
+  }
+
+  .parte:last-child {
+    gap: var(--esp-8);
+    width: 30%;
+    padding: 0 var(--esp-14);
+    background: var(--color-ambar);
+  }
+
+  .cierre {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--esp-36);
+  }
+
+  .fallo {
+    padding: var(--esp-18) var(--esp-44) var(--esp-20);
+    background: var(--color-vino);
+    color: var(--color-crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-fallo);
+    text-align: center;
+  }
+
+  /* Por debajo de este ancho el texto del 30 % ya no cabe al lado. */
+  @media (max-width: 1023px) {
+    .barra {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .parte:first-child,
+    .parte:last-child {
+      width: 100%;
+      min-height: var(--toque-grande);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .etapa {
+      padding: var(--esp-26) var(--esp-22) var(--esp-28);
+    }
+
+    .fallo {
+      padding: var(--esp-16) var(--esp-26) var(--esp-18);
+    }
+  }
+</style>

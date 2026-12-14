@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "titulo": "Píllaro se escribe",
+    "descripcion": "Concurso de Literatura y Tradición sobre la Diablada Pillareña. Cantón Santiago de Píllaro, Tungurahua, Ecuador."
+  },
+  "marca": {
+    "nombre": "Píllaro se escribe",
+    "enlaceInicio": "Píllaro se escribe, inicio"
+  },
+  "llamado": "Postula tu obra",
+  "menu": {
+    "principal": "Principal",
+    "movil": "Menú móvil",
+    "abrir": "Abrir menú",
+    "cerrar": "Cerrar menú",
+    "enlaces": [
+      { "texto": "Concurso", "ancla": "concurso" },
+      { "texto": "Categorías", "ancla": "categorias" },
+      { "texto": "Cómo participar", "ancla": "como-participar" },
+      { "texto": "Cronograma", "ancla": "cronograma" },
+      { "texto": "Premios", "ancla": "premios" },
+      { "texto": "La Diablada", "ancla": "diablada" },
+      { "texto": "Gala", "ancla": "gala" },
+      { "texto": "Preguntas", "ancla": "preguntas" }
+    ]
+  },
+  "contador": {
+    "cierre": "Cierre de postulaciones en",
+    "gala": "Gala de premiación en",
+    "unidades": {
+      "dias": "días",
+      "horas": "horas",
+      "minutos": "minutos",
+      "segundos": "segundos"
+    },
+    "unidadesCortas": { "dias": "d", "horas": "h", "minutos": "min" }
+  },
+  "hero": {
+    "titulo": ["Píllaro", "se escribe"],
+    "subtitulo": "Concurso de Literatura y Tradición sobre la",
+    "subtituloFuerte": "Diablada Pillareña",
+    "lema": "¡Porque nuestras tradiciones también se escriben!",
+    "recepcion": "Recibimos obras {rango}, hasta las {hora}.",
+    "gala": "{fecha} · {hora}",
+    "enlaceBases": "Lee las bases",
+    "imagen": "../../assets/landing/hero-diablo.webp",
+    "alt": "Diablo de la Diablada Pillareña con careta roja, cuernos y plumas de colores"
+  },
+  "concurso": {
+    "etiqueta": "El concurso",
+    "titulo": "Escribe nuestra fiesta",
+    "texto": "Una iniciativa para celebrar nuestra identidad, preservar nuestras tradiciones y promover el turismo a través de la escritura.",
+    "publico": [
+      {
+        "icono": "birrete",
+        "titulo": "Adolescentes de 12 a 17 años",
+        "texto": "De las instituciones educativas del cantón Píllaro."
+      },
+      {
+        "icono": "personas",
+        "titulo": "Adultos",
+        "texto": "Interesados en la literatura, la cultura y las tradiciones locales."
+      }
+    ],
+    "foto": {
+      "imagen": "../../assets/landing/diablos-calle.webp",
+      "alt": "Diablos de traje rojo y penachos de colores bailan en una calle de Píllaro llena de público",
+      "leyenda": "Así se vive la fiesta"
+    }
+  },
+  "categorias": {
+    "etiqueta": "Categorías",
+    "titulo": "Elige cómo contarla",
+    "texto": "Elige tu categoría según tu edad. Puedes enviar una obra por categoría.",
+    "jurado": "El jurado valora",
+    "boton": "Postular en esta categoría"
+  },
+  "participar": {
+    "etiqueta": "Cómo participar",
+    "titulo": "Cuatro pasos y listo",
+    "paso": "Paso",
+    "pasos": [
+      {
+        "titulo": "Escribe tu obra",
+        "texto": "Inspírate en la Diablada y respeta la extensión de tu categoría."
+      },
+      {
+        "titulo": "Guárdala en PDF",
+        "texto": "Con título, categoría y seudónimo. Sin tu nombre en el documento."
+      },
+      {
+        "titulo": "Llena el formulario",
+        "texto": "Completa tus datos y sube tu PDF en la página de postulación."
+      },
+      {
+        "titulo": "Recibe tu código",
+        "texto": "Te llega por correo como confirmación de que tu obra llegó."
+      }
+    ],
+    "requisitosTitulo": "Requisitos de tu obra",
+    "requisitos": [
+      "Original e inédita",
+      "Sin uso de inteligencia artificial",
+      "Sin plagio",
+      "Escrita en español",
+      "Una obra por categoría"
+    ]
+  },
+  "cronograma": {
+    "etiqueta": "Cronograma",
+    "titulo": "Fechas para no olvidar",
+    "porConfirmar": "Por confirmar",
+    "etapaActual": "Etapa actual",
+    "completada": "Completada",
+    "etapas": [
+      { "id": "lanzamiento", "nombre": "Lanzamiento", "icono": "visto" },
+      { "id": "recepcion", "nombre": "Recepción de trabajos", "icono": "pluma" },
+      { "id": "evaluacion", "nombre": "Evaluación", "icono": "estrella" },
+      { "id": "finalistas", "nombre": "Notificación a finalistas", "icono": "correo" },
+      { "id": "videos", "nombre": "Videos de finalistas", "icono": "video" },
+      { "id": "gala", "nombre": "Gala y premiación", "icono": "trofeo" }
+    ]
+  },
+  "evaluacion": {
+    "etiqueta": "Evaluación",
+    "titulo": "Así elige el jurado",
+    "preseleccion": {
+      "etiqueta": "Etapa 1 · Preselección",
+      "texto": "El jurado califica todas las obras con una rúbrica y elige a los finalistas de cada categoría.",
+      "cifras": [
+        { "valor": "100", "texto": "puntos de rúbrica" },
+        { "valor": "5", "texto": "finalistas por categoría" }
+      ]
+    },
+    "final": {
+      "etiqueta": "Etapa 2 · Selección final",
+      "texto": "Cada finalista graba un video de máximo 2 minutos. La nota final combina:",
+      "barra": "70 por ciento la obra escrita y 30 por ciento el video",
+      "partes": [
+        { "icono": "documento", "texto": "70 % · Obra escrita" },
+        { "icono": "video", "texto": "30 % · Video" }
+      ]
+    },
+    "fallo": "La decisión del jurado será definitiva."
+  },
+  "premios": {
+    "etiqueta": "Premios",
+    "titulo": "Lo que te llevas",
+    "adultos": {
+      "etiqueta": "Cuento y Reportaje · 6 ganadores",
+      "titulo": "Experiencia turística full day en Píllaro",
+      "lista": [
+        { "icono": "cubiertos", "texto": "Almuerzo tradicional" },
+        { "icono": "careta", "texto": "Visita al Museo de la Careta" },
+        { "icono": "musica", "texto": "Presentación de la Diablada" },
+        { "icono": "lugar", "texto": "Recorrido turístico" },
+        { "icono": "certificado", "texto": "Certificado" }
+      ]
+    },
+    "jovenes": {
+      "etiqueta": "Jóvenes escritores",
+      "titulo": "Poesía",
+      "lugares": [
+        {
+          "lugar": "1.º",
+          "titulo": "Premio especial",
+          "texto": "Kit de escritura y reconocimiento"
+        },
+        { "lugar": "2.º", "titulo": "Kit de lectura y escritura", "texto": "y reconocimiento" },
+        { "lugar": "3.º", "titulo": "Incentivo cultural", "texto": "y reconocimiento" }
+      ]
+    }
+  },
+  "diablada": {
+    "etiqueta": "La Diablada Pillareña",
+    "titulo": "Nuestra fiesta mayor",
+    "texto": "Del 1 al 6 de enero, los diablos y sus partidas toman las calles de Píllaro con caretas, baile y música de banda.",
+    "dato": "Patrimonio Cultural Inmaterial del Ecuador desde 2008",
+    "foto": {
+      "imagen": "../../assets/landing/iglesia-pillaro.webp",
+      "alt": "Iglesia y letrero de Píllaro en el centro del cantón",
+      "leyenda": "El corazón de Píllaro"
+    },
+    "personajes": "Personajes de la fiesta"
+  },
+  "gala": {
+    "etiqueta": "Gala de premiación",
+    "titulo": "Te esperamos en la gala",
+    "lugar": "Teatro Municipal de Píllaro",
+    "boton": "Cómo llegar",
+    "programaTitulo": "Programa",
+    "programa": [
+      "Bienvenida",
+      "Proyección de videos de finalistas",
+      "Presentación cultural de la Diablada",
+      "Premiación",
+      "Clausura"
+    ],
+    "fotoPendiente": "Foto: Teatro Municipal de Píllaro"
+  },
+  "organizadoras": {
+    "etiqueta": "Organizadoras",
+    "titulo": "Quienes lo hacen posible",
+    "alt": "Foto de {nombre}"
+  },
+  "proximamente": {
+    "seccion": "Jurado y auspiciantes",
+    "titulo": "Próximamente",
+    "jurado": {
+      "etiqueta": "Jurado",
+      "texto": "Pronto conocerás a las personas que leerán y evaluarán las obras."
+    },
+    "auspiciantes": {
+      "etiqueta": "Auspiciantes",
+      "texto": "¿Tu empresa o institución quiere apoyar el concurso? Escríbenos a",
+      "hueco": "LOGO"
+    }
+  },
+  "preguntas": {
+    "etiqueta": "Preguntas frecuentes",
+    "titulo": "Resolvemos tus dudas",
+    "otra": "¿Otra pregunta? Escríbenos a"
+  },
+  "documento": {
+    "indice": "En esta página",
+    "version": "Versión del {fecha}",
+    "imprimir": "Imprimir o guardar en PDF",
+    "porConfirmar": "por confirmar"
+  },
+  "pie": {
+    "descripcion": "Concurso de Literatura y Tradición sobre la Diablada Pillareña. Cantón Santiago de Píllaro, Tungurahua, Ecuador.",
+    "contacto": "Contacto",
+    "bases": "Bases del concurso",
+    "privacidad": "Política de privacidad",
+    "redes": "Síguenos",
+    "lema": "¡Escribe, participa y mantengamos viva nuestra tradición!",
+    "derechos": "© 2026 Píllaro se escribe",
+    "cierre": "Hecho en Píllaro con orgullo"
+  }
+}

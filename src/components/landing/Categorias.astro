@@ -1,0 +1,136 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { CATEGORIAS } from '@/config/concurso';
+import { rellenar } from '@/lib/texto';
+import Boton from '../ui/Boton.astro';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import Icono from '../ui/Icono.astro';
+import Pildora from '../ui/Pildora.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['categorias'];
+}
+
+const { etiqueta, titulo, texto, jurado, boton } = Astro.props.textos;
+const categorias = (await getCollection('categorias')).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<section class="seccion categorias" id="categorias" aria-labelledby="titulo-categorias">
+  <div class="contenedor">
+    <EncabezadoSeccion id="titulo-categorias" recorte="h2-categorias" centrado {etiqueta} {titulo}>
+      <p class="entradilla debajo">{texto}</p>
+    </EncabezadoSeccion>
+    <div class="rejilla-3">
+      {categorias.map(({ data }) => (
+        <article class:list={['tarjeta', `recorte-categoria-${data.id}`]}>
+          <div class="cabecera">
+            <div class="circulo-icono grande">
+              <Icono nombre={data.icono} tamano={32} />
+            </div>
+            <Pildora>{data.publico}</Pildora>
+          </div>
+          <h3 class="titulo-categoria">{data.nombre}</h3>
+          <ul class="datos">
+            {data.datos.map((dato) => (
+              <li>
+                <Icono nombre={dato.icono} class="icono-dato" />
+                <span>
+                  <b>{dato.nombre}:</b> {rellenar(dato.valor, CATEGORIAS[data.id])}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="valora">
+            <span class="valora-titulo">{jurado}</span>
+            {data.valora}
+          </p>
+          <Boton
+            href={`/postular?categoria=${data.id}`}
+            forma="bloque"
+            icono="flecha"
+            soloFase="abierta"
+          >
+            {boton}
+          </Boton>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .categorias {
+    padding-bottom: var(--esp-104);
+  }
+
+  .debajo {
+    margin-top: var(--esp-6);
+  }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-18);
+    padding: var(--esp-34) var(--esp-28) var(--esp-30);
+    background: var(--color-pergamino);
+  }
+
+  .cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-12);
+  }
+
+  .grande {
+    --circulo: var(--circulo-64);
+  }
+
+  .datos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-10);
+  }
+
+  .datos li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--esp-12);
+    font-size: var(--texto-17);
+    line-height: 1.45;
+  }
+
+  .datos b {
+    font-weight: 600;
+  }
+
+  .datos :global(.icono-dato) {
+    color: var(--color-vino);
+  }
+
+  .valora {
+    margin-top: auto;
+    padding: var(--esp-16) var(--esp-18);
+    border-radius: var(--radio-14);
+    background: var(--color-crema);
+    font-size: var(--texto-16);
+    line-height: 1.5;
+  }
+
+  .valora-titulo {
+    display: block;
+    margin-bottom: var(--esp-4);
+    color: var(--color-rojo-careta);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-12);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .tarjeta {
+      padding: var(--esp-28) var(--esp-22) var(--esp-24);
+    }
+  }
+</style>

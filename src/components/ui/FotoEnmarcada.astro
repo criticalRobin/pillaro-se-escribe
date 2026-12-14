@@ -1,0 +1,48 @@
+---
+/** Foto sobre papel rasgado, un poco girada. La foto o su hueco van en el contenido. */
+interface Props {
+  recorte: string;
+  giro: 'concurso' | 'diablada' | 'gala';
+  leyenda?: string;
+}
+
+const { recorte, giro, leyenda } = Astro.props;
+---
+
+<figure class:list={['marco', giro]}>
+  <div class:list={['papel', `recorte-${recorte}`]}>
+    <slot />
+  </div>
+  {leyenda && <figcaption class="leyenda">{leyenda}</figcaption>}
+</figure>
+
+<style>
+  .marco {
+    position: relative;
+  }
+
+  .concurso {
+    transform: rotate(1.5deg);
+  }
+
+  .diablada {
+    transform: rotate(-1.2deg);
+  }
+
+  .gala {
+    transform: rotate(1.4deg);
+  }
+
+  .papel {
+    padding: var(--esp-18) var(--esp-18) var(--esp-22);
+    background: var(--color-pergamino);
+  }
+
+  .leyenda {
+    margin-top: var(--esp-10);
+    color: var(--color-vino);
+    font-family: var(--fuente-manuscrita);
+    font-size: var(--texto-22);
+    text-align: center;
+  }
+</style>

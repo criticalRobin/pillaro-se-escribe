@@ -1,0 +1,57 @@
+[
+  {
+    "id": "poesia",
+    "orden": 1,
+    "nombre": "Poesía",
+    "publico": "Jóvenes escritores",
+    "icono": "pluma",
+    "datos": [
+      { "icono": "personas", "nombre": "Edad", "valor": "{edadMin} a {edadMax} años" },
+      {
+        "icono": "documento",
+        "nombre": "Extensión",
+        "valor": "{paginasMax} página, hasta {palabrasMax} palabras"
+      },
+      { "icono": "careta", "nombre": "Tema", "valor": "la Diablada Pillareña" }
+    ],
+    "valora": "La musicalidad, la sensibilidad y los recursos poéticos."
+  },
+  {
+    "id": "cuento",
+    "orden": 2,
+    "nombre": "Cuento",
+    "publico": "Adultos",
+    "icono": "libro",
+    "datos": [
+      { "icono": "personas", "nombre": "Edad", "valor": "{edadMin} años o más" },
+      {
+        "icono": "documento",
+        "nombre": "Extensión",
+        "valor": "de {palabrasMin} a {palabrasMax} palabras"
+      },
+      {
+        "icono": "careta",
+        "nombre": "Tema",
+        "valor": "relato real o ficticio inspirado en la Diablada"
+      }
+    ],
+    "valora": "Los personajes, el argumento y la narrativa."
+  },
+  {
+    "id": "reportaje",
+    "orden": 3,
+    "nombre": "Reportaje",
+    "publico": "Adultos",
+    "icono": "periodico",
+    "datos": [
+      { "icono": "personas", "nombre": "Edad", "valor": "{edadMin} años o más" },
+      {
+        "icono": "documento",
+        "nombre": "Extensión",
+        "valor": "de {palabrasMin} a {palabrasMax} palabras"
+      },
+      { "icono": "careta", "nombre": "Tema", "valor": "investigación sobre la Diablada" }
+    ],
+    "valora": "La investigación, la veracidad y las fuentes."
+  }
+]

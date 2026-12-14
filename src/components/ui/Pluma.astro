@@ -1,0 +1,18 @@
+---
+/** Pluma del logo. Toma el color del texto. */
+import { PLUMA } from './pluma';
+
+interface Props {
+  class?: string;
+}
+
+const { class: clase } = Astro.props;
+---
+
+<svg class:list={['pluma', clase]} aria-hidden="true" viewBox="0 0 40 64" set:html={PLUMA} />
+
+<style>
+  .pluma {
+    flex-shrink: 0;
+  }
+</style>

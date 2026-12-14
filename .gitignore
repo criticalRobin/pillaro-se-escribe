@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Vercel
+.vercel/
+
+# graphify: mapa del código, se genera en cada máquina
+graphify-out/

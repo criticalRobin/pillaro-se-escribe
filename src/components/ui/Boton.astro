@@ -1,0 +1,33 @@
+---
+import Icono from './Icono.astro';
+import type { NombreIcono } from './iconos';
+
+interface Props {
+  href: string;
+  variante?: 'primario' | 'secundario' | 'ambar';
+  /** `chico` para el encabezado; `bloque` ocupa todo el ancho. */
+  forma?: 'normal' | 'chico' | 'bloque';
+  icono?: NombreIcono;
+  /** Muestra el botón solo en esa fase del concurso. */
+  soloFase?: 'abierta' | 'cerrada';
+  class?: string;
+}
+
+const {
+  href,
+  variante = 'primario',
+  forma = 'normal',
+  icono,
+  soloFase,
+  class: clase,
+} = Astro.props;
+---
+
+<a
+  {href}
+  class:list={['boton', `boton-${variante}`, forma !== 'normal' && `boton-${forma}`, clase]}
+  data-solo-fase={soloFase}
+>
+  <slot />
+  {icono && <Icono nombre={icono} tamano={20} grosor={2} />}
+</a>

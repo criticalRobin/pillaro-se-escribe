@@ -1,0 +1,23 @@
+[
+  {
+    "id": "scarlett-carrillo",
+    "orden": 1,
+    "nombre": "Scarlett Brigitte Carrillo Haro",
+    "cargo": "Reina del cantón 2026",
+    "imagen": "../assets/landing/scarlett-carrillo.webp"
+  },
+  {
+    "id": "karen-tamay",
+    "orden": 2,
+    "nombre": "Karen Nicol Tamay Jiménez",
+    "cargo": "Señorita Turismo 2026",
+    "imagen": "../assets/landing/karen-tamay.webp"
+  },
+  {
+    "id": "maria-belen-tite",
+    "orden": 3,
+    "nombre": "María Belén Tite Haro",
+    "cargo": "Organizadora",
+    "imagen": "../assets/landing/maria-belen-tite.webp"
+  }
+]

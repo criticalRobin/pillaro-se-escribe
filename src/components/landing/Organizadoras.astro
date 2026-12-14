@@ -1,0 +1,90 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { rellenar } from '@/lib/texto';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['organizadoras'];
+}
+
+const { etiqueta, titulo, alt } = Astro.props.textos;
+const organizadoras = (await getCollection('organizadoras')).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+---
+
+<section class="seccion" aria-labelledby="titulo-organizadoras">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      id="titulo-organizadoras"
+      recorte="h2-organizadoras"
+      centrado
+      {etiqueta}
+      {titulo}
+    />
+    <div class="rejilla-3">
+      {organizadoras.map(({ data }) => (
+        <article class="tarjeta">
+          <div class="marco">
+            <Picture
+              class="retrato"
+              src={data.imagen}
+              alt={rellenar(alt, { nombre: data.nombre })}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[148, 296]}
+              sizes="148px"
+            />
+          </div>
+          <h3 class="nombre">{data.nombre}</h3>
+          <p class="cargo">{data.cargo}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-14);
+    padding: var(--esp-30) var(--esp-24);
+    border-radius: var(--radio-22);
+    background: var(--color-pergamino);
+    text-align: center;
+  }
+
+  .marco {
+    width: var(--retrato);
+    overflow: hidden;
+    border-radius: var(--radio-circulo);
+    box-shadow: var(--anillo-retrato);
+  }
+
+  .marco :global(.retrato) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .nombre {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-19);
+    line-height: 1.25;
+  }
+
+  .cargo {
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-13);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

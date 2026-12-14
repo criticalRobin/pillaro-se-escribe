@@ -1,0 +1,185 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import Icono from '../ui/Icono.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['participar'];
+}
+
+const { etiqueta, titulo, paso, pasos, requisitosTitulo, requisitos } = Astro.props.textos;
+---
+
+<section class="seccion" id="como-participar" aria-labelledby="titulo-participar">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      id="titulo-participar"
+      recorte="h2-participar"
+      centrado
+      {etiqueta}
+      {titulo}
+    />
+    <ol class="pasos">
+      {pasos.map((item, i) => (
+        <li class="paso">
+          <span class="numero" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div class="detalle">
+            <p class="titulo-3 en-tinta nombre">
+              <span class="solo-lectores">{`${paso} ${i + 1}: `}</span>
+              {item.titulo}
+            </p>
+            <p>{item.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="requisitos recorte-requisitos">
+      <p class="titulo-3">{requisitosTitulo}</p>
+      <ul class="lista">
+        {requisitos.map((requisito) => (
+          <li>
+            <Icono nombre="visto" tamano={20} grosor={2.25} class="visto" />
+            {requisito}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pasos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--esp-24);
+  }
+
+  /* Línea punteada que une los pasos. */
+  .pasos::before {
+    content: '';
+    position: absolute;
+    top: var(--esp-36);
+    right: 12%;
+    left: 12%;
+    border-top: var(--borde-grueso) dashed var(--color-ambar);
+  }
+
+  .paso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-14);
+    padding: 0 var(--esp-8);
+    text-align: center;
+  }
+
+  .paso p {
+    max-width: var(--ancho-paso);
+    font-size: var(--texto-paso-detalle);
+  }
+
+  .numero {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--circulo-72);
+    height: var(--circulo-72);
+    border-radius: var(--radio-circulo);
+    background: var(--color-vino);
+    box-shadow: var(--anillo-paso);
+    color: var(--color-crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-paso);
+  }
+
+  .nombre {
+    margin-bottom: var(--esp-4);
+  }
+
+  .requisitos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-18);
+    margin-top: var(--esp-64);
+    padding: var(--esp-34) var(--esp-40) var(--esp-38);
+    background: var(--color-pergamino);
+  }
+
+  .lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--esp-12);
+  }
+
+  .lista li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-8);
+    min-height: var(--toque);
+    padding: var(--esp-10) var(--esp-18);
+    border-radius: var(--radio-pildora);
+    background: var(--color-crema);
+    font-weight: 600;
+    font-size: var(--texto-requisito);
+  }
+
+  .lista :global(.visto) {
+    color: var(--color-vino);
+  }
+
+  @media (max-width: 760px) {
+    .pasos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--esp-20);
+    }
+
+    /* Pasa por el centro de los círculos. */
+    .pasos::before {
+      top: var(--esp-20);
+      right: auto;
+      bottom: var(--esp-20);
+      left: calc(var(--esp-8) + var(--circulo-56) / 2 - var(--borde-fino));
+      border-top: 0;
+      border-left: var(--borde-grueso) dashed var(--color-ambar);
+    }
+
+    .paso {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--esp-16);
+      padding: 0;
+      text-align: left;
+    }
+
+    .paso p {
+      max-width: none;
+    }
+
+    .numero {
+      width: var(--circulo-56);
+      height: var(--circulo-56);
+      margin-left: var(--esp-8);
+    }
+
+    .detalle {
+      padding-top: var(--esp-2);
+    }
+
+    .requisitos {
+      margin-top: var(--esp-40);
+      padding: var(--esp-28) var(--esp-20) var(--esp-30);
+    }
+
+    .lista li {
+      padding: var(--esp-8) var(--esp-14);
+    }
+  }
+</style>

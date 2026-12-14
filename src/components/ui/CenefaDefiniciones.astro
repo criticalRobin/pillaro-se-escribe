@@ -1,0 +1,40 @@
+---
+/** Dibujo de la cenefa, una sola vez por página. `Cenefa.astro` lo reutiliza por su id. */
+const fondos = ['vino-oscuro', 'vino'] as const;
+---
+
+<svg class="definiciones" aria-hidden="true">
+  <defs>
+    {fondos.map((fondo) => (
+      <pattern id={`cenefa-${fondo}`} width="56" height="30" patternUnits="userSpaceOnUse">
+        <rect width="56" height="30" fill={`var(--color-${fondo})`} />
+        <path d="M0 4h56M0 26h56" stroke="var(--color-ambar)" stroke-width="2" />
+        <path
+          d="M0 15 7 8l7 7 7-7 7 7 7-7 7 7 7-7 7 7"
+          fill="none"
+          stroke="var(--color-ambar)"
+          stroke-width="1.6"
+          opacity=".55"
+        />
+        <circle cx="28" cy="15" r="5.5" fill="var(--color-rojo-careta)" />
+        <circle cx="28" cy="15" r="2.2" fill="var(--color-pluma-amarilla)" />
+        <path
+          d="M28 7.5v-2M28 22.5v2M20.5 15h-2M35.5 15h2"
+          stroke="var(--color-ambar)"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+        <circle cx="0" cy="15" r="3" fill="var(--color-pluma-azul)" />
+        <circle cx="56" cy="15" r="3" fill="var(--color-pluma-azul)" />
+      </pattern>
+    ))}
+  </defs>
+</svg>
+
+<style>
+  .definiciones {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+</style>

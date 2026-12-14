@@ -1,0 +1,82 @@
+[
+  {
+    "id": "continental-school",
+    "nombre": "Continental School"
+  },
+  {
+    "id": "escuela-de-educacion-basica-gabriel-urbina",
+    "nombre": "Escuela de Educación Básica Gabriel Urbina"
+  },
+  {
+    "id": "escuela-de-educacion-basica-mariscal-sucre",
+    "nombre": "Escuela de Educación Básica Mariscal Sucre"
+  },
+  {
+    "id": "escuela-de-educacion-basica-union-nacional-de-periodistas",
+    "nombre": "Escuela de Educación Básica Unión Nacional de Periodistas"
+  },
+  {
+    "id": "unidad-educativa-12-de-noviembre",
+    "nombre": "Unidad Educativa 12 de Noviembre"
+  },
+  {
+    "id": "unidad-educativa-albert-einstein",
+    "nombre": "Unidad Educativa Albert Einstein"
+  },
+  {
+    "id": "unidad-educativa-antonio-carrillo-moscoso",
+    "nombre": "Unidad Educativa Antonio Carrillo Moscoso"
+  },
+  {
+    "id": "unidad-educativa-augusto-nicolas-martinez",
+    "nombre": "Unidad Educativa Augusto Nicolás Martínez"
+  },
+  {
+    "id": "unidad-educativa-del-milenio-santiago-de-pillaro",
+    "nombre": "Unidad Educativa del Milenio Santiago de Píllaro"
+  },
+  {
+    "id": "unidad-educativa-especializada-santiago-de-pillaro",
+    "nombre": "Unidad Educativa Especializada Santiago de Píllaro"
+  },
+  {
+    "id": "unidad-educativa-fiscomisional-fray-bartolome-de-las-casas-salasaca",
+    "nombre": "Unidad Educativa Fiscomisional Fray Bartolomé de las Casas - Salasaca"
+  },
+  {
+    "id": "unidad-educativa-hualcopo-duchicela",
+    "nombre": "Unidad Educativa Hualcopo Duchicela"
+  },
+  {
+    "id": "unidad-educativa-isabel-la-catolica",
+    "nombre": "Unidad Educativa Isabel La Católica"
+  },
+  {
+    "id": "unidad-educativa-jorge-alvarez",
+    "nombre": "Unidad Educativa Jorge Álvarez"
+  },
+  {
+    "id": "unidad-educativa-la-inmaculada",
+    "nombre": "Unidad Educativa La Inmaculada"
+  },
+  {
+    "id": "unidad-educativa-los-andes",
+    "nombre": "Unidad Educativa Los Andes"
+  },
+  {
+    "id": "unidad-educativa-manuel-del-carmen-pachano",
+    "nombre": "Unidad Educativa Manuel del Carmen Pachano"
+  },
+  {
+    "id": "unidad-educativa-maria-montessori",
+    "nombre": "Unidad Educativa María Montessori"
+  },
+  {
+    "id": "unidad-educativa-ruminahui",
+    "nombre": "Unidad Educativa Rumiñahui"
+  },
+  {
+    "id": "unidad-educativa-san-jose-de-poalo",
+    "nombre": "Unidad Educativa San José de Poaló"
+  }
+]

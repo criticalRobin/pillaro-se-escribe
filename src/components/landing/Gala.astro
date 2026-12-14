@@ -1,0 +1,149 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { INICIO_GALA, MAPA_TEATRO } from '@/config/concurso';
+import { fechaLarga, hora12 } from '@/lib/fechas/formato';
+import Boton from '../ui/Boton.astro';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import FotoEnmarcada from '../ui/FotoEnmarcada.astro';
+import Icono from '../ui/Icono.astro';
+import Salpicadura from '../ui/Salpicadura.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['gala'];
+}
+
+const { etiqueta, titulo, lugar, boton, programaTitulo, programa, fotoPendiente } =
+  Astro.props.textos;
+---
+
+<section class="seccion gala sobre-oscuro" id="gala" aria-labelledby="titulo-gala">
+  <Salpicadura tono="amarillo" class="adorno solo-escritorio toque-gala" />
+  <div class="contenedor">
+    <div class="rejilla-2 al-centro">
+      <div class="datos">
+        <EncabezadoSeccion id="titulo-gala" recorte="h2-gala" oscuro pegado {etiqueta} {titulo} />
+        <p class="fecha">{fechaLarga(INICIO_GALA)}</p>
+        <div class="detalles">
+          <p>
+            <Icono nombre="reloj" tamano={24} class="icono-gala" />
+            {hora12(INICIO_GALA)}
+          </p>
+          <p>
+            <Icono nombre="lugar" tamano={24} class="icono-gala" />
+            {lugar}
+          </p>
+        </div>
+        <div>
+          <Boton href={MAPA_TEATRO} variante="ambar" icono="lugar">
+            {boton}
+          </Boton>
+        </div>
+        <ol class="programa" aria-label={programaTitulo}>
+          {programa.map((momento, i) => (
+            <li>
+              <span class="numero">{i + 1}</span>
+              <span class="momento">{momento}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <FotoEnmarcada recorte="foto-gala" giro="gala">
+        {/* TODO: falta la foto del Teatro Municipal. El diseño trae este hueco. */}
+        <div class="hueco">{fotoPendiente}</div>
+      </FotoEnmarcada>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gala {
+    background: var(--color-vino);
+    color: var(--color-crema);
+  }
+
+  .gala :global(.toque-gala) {
+    top: var(--esp-60);
+    right: 3%;
+    width: var(--adorno-60);
+    height: var(--adorno-60);
+    transform: rotate(20deg);
+  }
+
+  .datos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-22);
+  }
+
+  .fecha {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-gala-fecha);
+    line-height: 1.05;
+  }
+
+  .detalles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-12);
+  }
+
+  .detalles p {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-12);
+    font-weight: 600;
+    font-size: var(--texto-gala-dato);
+  }
+
+  .detalles :global(.icono-gala) {
+    color: var(--color-ambar);
+  }
+
+  .programa {
+    margin-top: var(--esp-8);
+  }
+
+  .programa li {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-16);
+    padding: var(--esp-14) 0;
+    border-top: var(--borde-fino) solid var(--color-crema-25);
+  }
+
+  .numero {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--circulo-40);
+    height: var(--circulo-40);
+    border: var(--borde) solid var(--color-ambar);
+    border-radius: var(--radio-circulo);
+    color: var(--color-ambar);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-16);
+  }
+
+  .momento {
+    font-weight: 600;
+    font-size: var(--texto-programa);
+  }
+
+  .hueco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: var(--esp-12);
+    border: var(--borde) dashed var(--color-vino);
+    background: var(--color-crema);
+    color: var(--color-vino);
+    font-weight: 600;
+    font-size: var(--texto-15);
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,336 @@
+/*
+ * Tokens de diseño, extraídos de design/. Todo color, tamaño, espaciado, radio y sombra sale de aquí.
+ * Los cortes (1340 px y 760 px) van escritos en cada @media: CSS no admite variables en ese lugar.
+ */
+:root {
+  /* Color */
+  --color-vino: #731027;
+  --color-vino-oscuro: #4a0a19;
+  --color-rojo-careta: #a8172a;
+  --color-ambar: #e3a13a;
+  --color-ocre: #9a5a12;
+  --color-pergamino: #f5d3b5;
+  --color-crema: #fdf3ea;
+  --color-tinta: #2e1418;
+  --color-pluma-azul: #1f4e9e;
+  --color-pluma-amarilla: #f2c230;
+  --color-exito: #2f6b3a;
+  --color-crema-25: rgb(253 243 234 / 25%);
+  --color-crema-50: rgb(253 243 234 / 50%);
+  --color-tinta-70: rgb(46 20 24 / 70%);
+  --color-tinta-55: rgb(46 20 24 / 55%);
+  --color-tinta-28: rgb(46 20 24 / 28%);
+  --color-vino-12: rgb(115 16 39 / 12%);
+
+  /* Familias */
+  --fuente-manuscrita: 'Kaushan Script', cursive;
+  --fuente-titulos: 'Montserrat', system-ui, sans-serif;
+  --fuente-cuerpo: 'Source Sans 3', system-ui, sans-serif;
+
+  /* Texto de tamaño fijo. El número es el tamaño en px. */
+  --texto-11: 0.6875rem;
+  --texto-12: 0.75rem;
+  --texto-13: 0.8125rem;
+  --texto-14: 0.875rem;
+  --texto-15: 0.9375rem;
+  --texto-16: 1rem;
+  --texto-17: 1.0625rem;
+  --texto-18: 1.125rem;
+  --texto-19: 1.1875rem;
+  --texto-20: 1.25rem;
+  --texto-22: 1.375rem;
+  --texto-26: 1.625rem;
+
+  /* Texto por rol. Cambia en móvil. */
+  --texto-cuerpo: 1.125rem;
+  --texto-logo: 1.875rem;
+  --texto-h1: 6rem;
+  --texto-h2: 2.5rem;
+  --texto-entradilla: 1.375rem;
+  --texto-etiqueta: 0.875rem;
+  --texto-subtitulo: 1.375rem;
+  --texto-subtitulo-fuerte: 2.5rem;
+  --texto-lema: 1.875rem;
+  --texto-contador: 2.5rem;
+  --texto-contador-unidad: 0.75rem;
+  --texto-categoria: 2.125rem;
+  --texto-paso: 1.875rem;
+  --texto-paso-detalle: 1.0625rem;
+  --texto-requisito: 1.0625rem;
+  --texto-cifra: 3rem;
+  --texto-barra: 1.0625rem;
+  --texto-fallo: 1.25rem;
+  --texto-premio: 1.125rem;
+  --texto-gala-fecha: 3.25rem;
+  --texto-gala-dato: 1.1875rem;
+  --texto-programa: 1.125rem;
+  --texto-proximamente: 1.875rem;
+  --texto-pregunta: 1.125rem;
+  --texto-respuesta: 1.0625rem;
+  --texto-lema-pie: 2.125rem;
+  --texto-logo-formulario: 1.625rem;
+  --texto-titulo-formulario: 3.375rem;
+  --texto-bajada: 1.125rem;
+  --texto-titulo-paso: 1.875rem;
+  --texto-etiqueta-campo: 1.0625rem;
+  --texto-opcion: 1.375rem;
+  --texto-opcion-detalle: 1rem;
+  --texto-casilla: 1.0625rem;
+  --texto-palabras: 2.125rem;
+  --texto-exito: 3.75rem;
+  --texto-codigo: 3.75rem;
+
+  /* Espaciado. El número es la medida en px. */
+  --esp-2: 2px;
+  --esp-4: 4px;
+  --esp-6: 6px;
+  --esp-8: 8px;
+  --esp-10: 10px;
+  --esp-12: 12px;
+  --esp-14: 14px;
+  --esp-15: 15px;
+  --esp-16: 16px;
+  --esp-18: 18px;
+  --esp-20: 20px;
+  --esp-22: 22px;
+  --esp-24: 24px;
+  --esp-26: 26px;
+  --esp-28: 28px;
+  --esp-30: 30px;
+  --esp-32: 32px;
+  --esp-34: 34px;
+  --esp-36: 36px;
+  --esp-38: 38px;
+  --esp-40: 40px;
+  --esp-44: 44px;
+  --esp-48: 48px;
+  --esp-52: 52px;
+  --esp-56: 56px;
+  --esp-60: 60px;
+  --esp-64: 64px;
+  --esp-72: 72px;
+  --esp-80: 80px;
+  --esp-104: 104px;
+  --esp-120: 120px;
+
+  /* Espaciado por rol. Cambia en móvil. */
+  --margen-lateral: 40px;
+  --seccion-y: 96px;
+  --encabezado-seccion-separacion: 14px;
+  --encabezado-seccion-abajo: 48px;
+
+  /* Anchos máximos */
+  --ancho-contenido: 1200px;
+  --ancho-encabezado: 1360px;
+  --ancho-preguntas: 880px;
+  --ancho-lema-pie: 820px;
+  --ancho-texto: 760px;
+  --ancho-indice: 300px;
+  --ancho-nota: 400px;
+  --ancho-pie: 360px;
+  --ancho-paso: 250px;
+
+  /* Altos y medidas de piezas */
+  --toque: 44px;
+  --toque-medio: 48px;
+  --toque-grande: 52px;
+  --alto-pregunta: 64px;
+  --alto-encabezado: 80px;
+  --alto-cenefa: 30px;
+  --alto-barra: 64px;
+  --hero-imagen-alto: 660px;
+  --hero-imagen-ancho: 440px;
+  --contador-bloque: 92px;
+  --circulo-36: 36px;
+  --circulo-40: 40px;
+  --circulo-44: 44px;
+  --circulo-48: 48px;
+  --circulo-52: 52px;
+  --circulo-56: 56px;
+  --circulo-60: 60px;
+  --circulo-64: 64px;
+  --circulo-72: 72px;
+  --retrato: 148px;
+  --hueco-logo-ancho: 112px;
+  --hueco-logo-alto: 64px;
+  --linea-cronograma: 4px;
+  --pluma-logo-ancho: 23px;
+  --pluma-logo-alto: 38px;
+  --pluma-titulo-ancho: 48px;
+  --pluma-titulo-alto: 78px;
+  --subrayado-lema: 240px;
+  --subrayado-corto: 150px;
+  --subrayado-alto: 14px;
+  --adorno-44: 44px;
+  --adorno-46: 46px;
+  --adorno-56: 56px;
+  --adorno-60: 60px;
+
+  /* Formulario */
+  --alto-encabezado-formulario: 72px;
+  --ancho-formulario: 640px;
+  --ancho-exito: 760px;
+  --ancho-boton: 180px;
+  --ancho-termino: 150px;
+  --ancho-termino-lateral: 110px;
+  --alto-boton-grande: 60px;
+  --circulo-24: 24px;
+  --circulo-28: 28px;
+  --circulo-32: 32px;
+  --punto: 12px;
+  --circulo-exito: 112px;
+  --pluma-exito-ancho: 43px;
+  --pluma-exito-alto: 70px;
+  --pluma-formulario-ancho: 28px;
+  --pluma-formulario-alto: 46px;
+  --pluma-logo-formulario-ancho: 21px;
+  --pluma-logo-formulario-alto: 34px;
+  --hoja-pdf-ancho: 48px;
+  --hoja-pdf-alto: 58px;
+  --alto-segmento: 6px;
+  --alto-medidor: 16px;
+  --alto-marcas: 20px;
+  --marca-medidor-ancho: 6px;
+  --marca-medidor-alto: 30px;
+  --alto-subida: 14px;
+
+  /* Correos. src/lib/server/correos/html.ts los copia en cada estilo. */
+  --correo-ancho: 600px;
+  --correo-ancho-dato: 120px;
+  --correo-ancho-fecha: 210px;
+  --correo-fila: 7px;
+  --texto-correo-logo: 2.125rem;
+  --texto-correo-codigo: 2.875rem;
+  --texto-correo-lema: 1.5rem;
+
+  /* Adornos de la pantalla de éxito */
+  --exito-uno-y: 30px;
+  --exito-uno-x: 4%;
+  --exito-uno-ancho: 64px;
+  --exito-dos-y: 90px;
+  --exito-dos-x: 5%;
+  --exito-dos-ancho: 56px;
+  --exito-azul-y: 230px;
+  --exito-azul-x: 14%;
+  --exito-azul-ancho: 35px;
+  --exito-amarilla-y: 340px;
+  --exito-amarilla-x: 13%;
+  --exito-amarilla-ancho: 31px;
+  --exito-tres-y: 520px;
+  --exito-tres-ancho: 50px;
+  --exito-cuatro-y: 640px;
+  --exito-cuatro-ancho: 58px;
+
+  /* Bordes */
+  --borde-fino: 1px;
+  --borde: 2px;
+  --borde-grueso: 3px;
+
+  /* Radios */
+  --radio-2: 2px;
+  --radio-3: 3px;
+  --radio-4: 4px;
+  --radio-7: 7px;
+  --radio-8: 8px;
+  --radio-10: 10px;
+  --radio-12: 12px;
+  --radio-14: 14px;
+  --radio-16: 16px;
+  --radio-18: 18px;
+  --radio-22: 22px;
+  --radio-pildora: 999px;
+  --radio-circulo: 50%;
+
+  /* Anillos y sombras */
+  --anillo-paso: 0 0 0 8px var(--color-crema);
+  --anillo-etapa: 0 0 0 6px var(--color-ambar);
+  --anillo-retrato: 0 0 0 4px var(--color-crema), 0 0 0 7px var(--color-ambar);
+  --filo-barra-movil: 0 -2px 0 var(--color-ambar);
+  --anillo-progreso: 0 0 0 5px var(--color-ambar);
+  --anillo-marca: 0 0 0 3px var(--color-crema);
+  --anillo-medidor: 0 0 0 2px var(--color-crema);
+  --anillo-exito: 0 0 0 8px var(--color-crema), 0 0 0 12px var(--color-ambar);
+
+  /* Foco */
+  --foco-color: var(--color-vino);
+  --foco-separacion: 3px;
+
+  /* Capas */
+  --capa-contenido: 2;
+  --capa-encabezado: 20;
+  --capa-barra-movil: 30;
+
+  --transicion: 0.15s;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --texto-cuerpo: 1rem;
+    --texto-logo: 1.5625rem;
+    --texto-h1: 3.625rem;
+    --texto-h2: 1.75rem;
+    --texto-entradilla: 1.125rem;
+    --texto-etiqueta: 0.8125rem;
+    --texto-subtitulo: 1rem;
+    --texto-subtitulo-fuerte: 1.625rem;
+    --texto-lema: 1.4375rem;
+    --texto-contador: 1.875rem;
+    --texto-contador-unidad: 0.6875rem;
+    --texto-categoria: 1.75rem;
+    --texto-paso: 1.5rem;
+    --texto-paso-detalle: 1rem;
+    --texto-requisito: 0.9375rem;
+    --texto-cifra: 2.5rem;
+    --texto-barra: 1rem;
+    --texto-fallo: 1.0625rem;
+    --texto-premio: 1rem;
+    --texto-gala-fecha: 2.375rem;
+    --texto-gala-dato: 1.0625rem;
+    --texto-programa: 1rem;
+    --texto-proximamente: 1.5rem;
+    --texto-pregunta: 1rem;
+    --texto-respuesta: 1rem;
+    --texto-lema-pie: 1.6875rem;
+    --texto-logo-formulario: 1.375rem;
+    --texto-titulo-formulario: 2.375rem;
+    --texto-bajada: 1rem;
+    --texto-titulo-paso: 1.5rem;
+    --texto-etiqueta-campo: 1rem;
+    --texto-opcion: 1.25rem;
+    --texto-opcion-detalle: 0.9375rem;
+    --texto-casilla: 1rem;
+    --texto-exito: 2.5rem;
+    --texto-codigo: 2.875rem;
+
+    --margen-lateral: 20px;
+    --seccion-y: 60px;
+    --encabezado-seccion-separacion: 10px;
+    --encabezado-seccion-abajo: 32px;
+
+    --alto-encabezado: 68px;
+    --alto-encabezado-formulario: 64px;
+    --circulo-exito: 88px;
+    --pluma-exito-ancho: 35px;
+    --pluma-exito-alto: 56px;
+    --exito-uno-y: 10px;
+    --exito-uno-x: 10px;
+    --exito-uno-ancho: 44px;
+    --exito-dos-y: 40px;
+    --exito-dos-x: 12px;
+    --exito-dos-ancho: 40px;
+    --exito-azul-y: 150px;
+    --exito-azul-x: 22px;
+    --exito-azul-ancho: 25px;
+    --exito-amarilla-y: 170px;
+    --exito-amarilla-x: 26px;
+    --exito-amarilla-ancho: 22px;
+    --pluma-formulario-ancho: 24px;
+    --pluma-formulario-alto: 38px;
+    --pluma-logo-formulario-ancho: 20px;
+    --pluma-logo-formulario-alto: 32px;
+    --hero-imagen-alto: 300px;
+    --hueco-logo-ancho: 96px;
+    --pluma-titulo-ancho: 33px;
+    --pluma-titulo-alto: 54px;
+  }
+}

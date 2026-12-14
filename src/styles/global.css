@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Deja libre el encabezado fijo al saltar a una sección. */
+  scroll-padding-top: var(--alto-encabezado);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-cuerpo);
+  line-height: 1.6;
+}
+
+:where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+}
+
+:where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+/* El navegador no reserva espacio para <picture>: la medida la pone la imagen. */
+picture {
+  display: contents;
+}
+
+:where(a) {
+  color: var(--color-vino);
+}
+
+:where(a:hover) {
+  color: var(--color-vino-oscuro);
+}
+
+:focus-visible {
+  outline: var(--borde-grueso) solid var(--foco-color);
+  outline-offset: var(--foco-separacion);
+}
+
+:where(:focus-visible) {
+  border-radius: var(--radio-4);
+}
+
+.sobre-oscuro {
+  --foco-color: var(--color-ambar);
+}
+
+.contenedor {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: 0 var(--margen-lateral);
+}
+
+.seccion {
+  position: relative;
+  overflow: hidden;
+  padding: var(--seccion-y) 0;
+}
+
+/* Continúa la sección anterior: sin cenefa ni aire arriba. */
+.seccion-continua {
+  padding-top: 0;
+}
+
+.rejilla-2,
+.rejilla-3 {
+  display: grid;
+}
+
+.rejilla-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-32);
+}
+
+.rejilla-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-28);
+}
+
+.al-centro {
+  align-items: center;
+}
+
+.titulo-3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: var(--texto-20);
+  line-height: 1.25;
+  color: var(--color-vino);
+}
+
+.titulo-3.en-tinta {
+  color: var(--color-tinta);
+}
+
+.titulo-categoria {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: var(--texto-categoria);
+  line-height: 1.1;
+  color: var(--color-vino);
+}
+
+.entradilla {
+  max-width: var(--ancho-texto);
+  font-size: var(--texto-entradilla);
+  line-height: 1.55;
+}
+
+.etiqueta {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: var(--texto-etiqueta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ocre);
+}
+
+.circulo-icono {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--circulo, var(--circulo-52));
+  height: var(--circulo, var(--circulo-52));
+  border-radius: var(--radio-circulo);
+  background: var(--color-crema);
+  color: var(--color-vino);
+}
+
+.adorno {
+  position: absolute;
+  pointer-events: none;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * Fases del concurso. Base.astro marca <html data-fase> antes de pintar.
+ * Sin JavaScript se ve la fase abierta, igual que en el diseño.
+ */
+html[data-fase='cerrada'] [data-solo-fase='abierta'],
+html[data-fase='finalizada'] [data-solo-fase],
+html:not([data-fase='cerrada']) [data-solo-fase='cerrada'] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .rejilla-2,
+  .rejilla-3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-20);
+  }
+
+  .solo-escritorio {
+    display: none;
+  }
+}

@@ -1,0 +1,154 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import Icono from '../ui/Icono.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['premios'];
+}
+
+const { etiqueta, titulo, adultos, jovenes } = Astro.props.textos;
+---
+
+<section class="seccion" id="premios" aria-labelledby="titulo-premios">
+  <div class="contenedor">
+    <EncabezadoSeccion id="titulo-premios" recorte="h2-premios" centrado {etiqueta} {titulo} />
+    <div class="rejilla-2">
+      <div class="premio">
+        <div class="cabecera">
+          <div class="circulo-icono grande">
+            <Icono nombre="mapa" tamano={28} />
+          </div>
+          <div>
+            <p class="etiqueta">{adultos.etiqueta}</p>
+            <h3 class="titulo-categoria">{adultos.titulo}</h3>
+          </div>
+        </div>
+        <ul class="lista">
+          {adultos.lista.map(({ icono, texto }) => (
+            <li>
+              <span class="circulo-icono chico">
+                <Icono nombre={icono} />
+              </span>
+              {texto}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="premio">
+        <div class="cabecera">
+          <div class="circulo-icono grande">
+            <Icono nombre="trofeo" tamano={28} />
+          </div>
+          <div>
+            <p class="etiqueta">{jovenes.etiqueta}</p>
+            <h3 class="titulo-categoria">{jovenes.titulo}</h3>
+          </div>
+        </div>
+        <ol>
+          {jovenes.lugares.map(({ lugar, titulo: premio, texto }) => (
+            <li class="lugar">
+              <span class="medalla">{lugar}</span>
+              <div>
+                <p class="titulo-3 en-tinta">{premio}</p>
+                <p>{texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .premio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-20);
+    padding: var(--esp-36);
+    border-radius: var(--radio-22);
+    background: var(--color-pergamino);
+  }
+
+  .cabecera {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-14);
+  }
+
+  .cabecera .etiqueta {
+    color: var(--color-vino);
+  }
+
+  .cabecera .titulo-categoria {
+    font-size: var(--texto-26);
+  }
+
+  .grande {
+    --circulo: var(--circulo-60);
+  }
+
+  .chico {
+    --circulo: var(--circulo-44);
+  }
+
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-14);
+  }
+
+  .lista li {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-14);
+    font-weight: 600;
+    font-size: var(--texto-premio);
+  }
+
+  .lugar {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--esp-16);
+    padding: var(--esp-16) 0;
+    border-top: var(--borde-fino) solid var(--color-ambar);
+  }
+
+  .lugar:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .medalla {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--circulo-56);
+    height: var(--circulo-56);
+    border: var(--borde) solid var(--color-vino);
+    border-radius: var(--radio-circulo);
+    background: var(--color-crema);
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-20);
+  }
+
+  .lugar:first-child .medalla {
+    border: 0;
+    background: var(--color-ambar);
+    color: var(--color-tinta);
+  }
+
+  .lugar:last-child .medalla {
+    border-style: dashed;
+  }
+
+  @media (max-width: 760px) {
+    .premio {
+      padding: var(--esp-26) var(--esp-22);
+    }
+  }
+</style>

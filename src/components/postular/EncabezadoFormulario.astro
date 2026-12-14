@@ -1,0 +1,118 @@
+---
+import type postular from '@/content/postular.json';
+import Icono from '../ui/Icono.astro';
+import Logo from '../ui/Logo.astro';
+
+interface Props {
+  textos: (typeof postular)['encabezado'];
+  marca: { nombre: string; enlaceInicio: string };
+}
+
+const { textos, marca } = Astro.props;
+---
+
+<header class="encabezado">
+  <div class="barra">
+    <Logo nombre={marca.nombre} etiqueta={marca.enlaceInicio} href="/" compacto />
+    <nav class="enlaces" aria-label={textos.enlaces}>
+      <a href="/">
+        <Icono nombre="atras" tamano={20} grosor={2} class="icono-enlace" />
+        <span class="largo">{textos.inicio}</span>
+        <span class="corto">{textos.inicioCorto}</span>
+      </a>
+      <a href="/bases" target="_blank" rel="noopener">
+        <Icono nombre="abrir" tamano={18} grosor={2} class="icono-enlace" />
+        <span class="largo">{textos.bases}</span>
+        <span class="corto">{textos.basesCorto}</span>
+        <span class="solo-lectores">{textos.pestanaNueva}</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    border-bottom: var(--borde-fino) solid var(--color-pergamino);
+    background: var(--color-crema);
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-16);
+    max-width: var(--ancho-contenido);
+    height: var(--alto-encabezado-formulario);
+    margin: 0 auto;
+    padding: 0 var(--esp-40);
+  }
+
+  .enlaces {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-28);
+  }
+
+  .enlaces a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-8);
+    min-height: var(--toque);
+    color: var(--color-tinta);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-13);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .enlaces a:hover {
+    color: var(--color-vino);
+  }
+
+  .enlaces :global(.icono-enlace) {
+    color: var(--color-vino);
+  }
+
+  .corto {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .barra {
+      padding: 0 var(--esp-12) 0 var(--esp-8);
+    }
+
+    .enlaces {
+      gap: 0;
+    }
+
+    .enlaces a {
+      padding: 0 var(--esp-10);
+    }
+
+    .largo {
+      display: none;
+    }
+
+    .corto {
+      display: inline;
+    }
+  }
+
+  /* En celulares angostos no caben los íconos de los enlaces. */
+  @media (max-width: 385px) {
+    .barra {
+      gap: var(--esp-4);
+    }
+
+    .enlaces a {
+      padding: 0 var(--esp-8);
+    }
+
+    .enlaces :global(.icono-enlace) {
+      display: none;
+    }
+  }
+</style>

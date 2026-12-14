@@ -1,0 +1,38 @@
+{
+  "marca": "Píllaro se escribe",
+  "concurso": "Concurso de Literatura y Tradición sobre la Diablada Pillareña",
+  "lema": "¡Porque nuestras tradiciones también se escriben!",
+  "lugar": "Cantón Santiago de Píllaro, Tungurahua, Ecuador.",
+  "bases": "Ver las bases",
+  "participante": {
+    "asunto": "Recibimos tu obra · {codigo}",
+    "titulo": "¡Hola, {nombre}! Recibimos tu obra.",
+    "entrada": "Gracias por escribir sobre nuestra Diablada. Tu postulación al concurso «Píllaro se escribe» quedó registrada.",
+    "codigo": "Tu código",
+    "definitivo": "Guarda este código. Tu envío es definitivo y ya está en manos del comité organizador.",
+    "dudas": null,
+    "motivo": "Recibiste este correo porque postulaste una obra en el concurso «Píllaro se escribe»."
+  },
+  "representante": {
+    "asunto": "Recibimos la obra de {participante} · {codigo}",
+    "titulo": "¡Hola, {nombre}! Recibimos la obra de {participante}.",
+    "entrada": "Te escribimos porque eres representante legal de {completo}. Su obra ya está registrada en el concurso «Píllaro se escribe».",
+    "codigo": "Código de la obra",
+    "definitivo": "Guarda este código. El envío es definitivo y ya está en manos del comité organizador.",
+    "dudas": "Si tienes dudas sobre la postulación de {participante}, escríbenos a {contacto}.",
+    "motivo": "Recibiste este correo porque eres representante legal de quien participa en el concurso «Píllaro se escribe»."
+  },
+  "obra": {
+    "titulo": "Título",
+    "categoria": "Categoría",
+    "seudonimo": "Seudónimo",
+    "recibida": "Recibida"
+  },
+  "fechas": {
+    "titulo": "Próximas fechas",
+    "porConfirmar": "Fecha por confirmar",
+    "evaluacion": "Evaluación del jurado",
+    "finalistas": "Notificación a finalistas por correo",
+    "gala": "Gala de premiación · Teatro Municipal de Píllaro"
+  }
+}

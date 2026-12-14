@@ -1,16 +1,58 @@
 ---
+import { getEntry } from 'astro:content';
+import BarraMovil from '@/components/landing/BarraMovil.astro';
+import Categorias from '@/components/landing/Categorias.astro';
+import ComoParticipar from '@/components/landing/ComoParticipar.astro';
+import Concurso from '@/components/landing/Concurso.astro';
+import Cronograma from '@/components/landing/Cronograma.astro';
+import Diablada from '@/components/landing/Diablada.astro';
+import Encabezado from '@/components/landing/Encabezado.astro';
+import Evaluacion from '@/components/landing/Evaluacion.astro';
+import Gala from '@/components/landing/Gala.astro';
+import Hero from '@/components/landing/Hero.astro';
+import JuradoAuspiciantes from '@/components/landing/JuradoAuspiciantes.astro';
+import Organizadoras from '@/components/landing/Organizadoras.astro';
+import Pie from '@/components/landing/Pie.astro';
+import Preguntas from '@/components/landing/Preguntas.astro';
+import Premios from '@/components/landing/Premios.astro';
+import Cenefa from '@/components/ui/Cenefa.astro';
+import CenefaDefiniciones from '@/components/ui/CenefaDefiniciones.astro';
+import Base from '@/layouts/Base.astro';
+
+const landing = await getEntry('paginas', 'landing');
+if (!landing) throw new Error('Falta src/content/paginas/landing.json');
+const textos = landing.data;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base titulo={textos.meta.titulo} descripcion={textos.meta.descripcion}>
+  <CenefaDefiniciones />
+  <div id="inicio">
+    <Encabezado {textos} />
+    <main>
+      <Hero {textos} />
+      <Cenefa />
+      <Concurso textos={textos.concurso} />
+      <Cenefa />
+      <Categorias textos={textos.categorias} />
+      <Cenefa />
+      <ComoParticipar textos={textos.participar} />
+      <Cenefa />
+      <Cronograma textos={textos.cronograma} />
+      <Evaluacion textos={textos.evaluacion} />
+      <Cenefa />
+      <Premios textos={textos.premios} />
+      <Cenefa />
+      <Diablada textos={textos.diablada} />
+      <Cenefa />
+      <Gala textos={textos.gala} />
+      <Cenefa />
+      <Organizadoras textos={textos.organizadoras} />
+      <JuradoAuspiciantes textos={textos.proximamente} />
+      <Cenefa />
+      <Preguntas textos={textos.preguntas} />
+    </main>
+    <Cenefa fondo="vino" />
+    <Pie {textos} />
+    <BarraMovil {textos} />
+  </div>
+</Base>

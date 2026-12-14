@@ -1,0 +1,702 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T19:40:00Z"
+ },
+ "title": "Píllaro se escribe",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "landing",
+   "name": "Landing"
+  },
+  {
+   "id": "movil",
+   "name": "Formulario · móvil"
+  },
+  {
+   "id": "escritorio",
+   "name": "Formulario · escritorio"
+  },
+  {
+   "id": "correo",
+   "name": "Correo de confirmación"
+  },
+  {
+   "id": "componentes",
+   "name": "Componentes"
+  },
+  {
+   "id": "admin",
+   "name": "Admin · escritorio"
+  },
+  {
+   "id": "admin-movil",
+   "name": "Admin · móvil"
+  },
+  {
+   "id": "admin-componentes",
+   "name": "Admin · componentes"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 10700,
+   "title": "Landing · Escritorio 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Movil.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 15700,
+   "title": "Landing · Móvil 390",
+   "is_interactive": true
+  },
+  "form/movil/Paso1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 942,
+   "title": "1 · Categoría",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso1-elegida.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 942,
+   "title": "1 · Categoría elegida",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso2.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1657,
+   "title": "2 · Tus datos",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso2-errores.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1807,
+   "title": "2 · Tus datos con errores",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso3.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1265,
+   "title": "3 · Representante",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4.dc.html": {
+   "x": 0,
+   "y": 2227,
+   "w": 390,
+   "h": 1143,
+   "title": "4 · Tu obra (vacío)",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-dentro.dc.html": {
+   "x": 470,
+   "y": 2227,
+   "w": 390,
+   "h": 1332,
+   "title": "4 · Medidor: dentro del rango",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-bajo.dc.html": {
+   "x": 940,
+   "y": 2227,
+   "w": 390,
+   "h": 1378,
+   "title": "4 · Medidor: bajo el mínimo",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-excede.dc.html": {
+   "x": 1410,
+   "y": 2227,
+   "w": 390,
+   "h": 1364,
+   "title": "4 · Medidor: excede el límite",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-poema-paginas.dc.html": {
+   "x": 1880,
+   "y": 2227,
+   "w": 390,
+   "h": 1398,
+   "title": "4 · Poema de 2 páginas",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-no-pdf.dc.html": {
+   "x": 2350,
+   "y": 2227,
+   "w": 390,
+   "h": 1430,
+   "title": "4 · Error: no es PDF + guía",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-pesado.dc.html": {
+   "x": 2820,
+   "y": 2227,
+   "w": 390,
+   "h": 1100,
+   "title": "4 · Error: archivo pesado",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso4-escaneado.dc.html": {
+   "x": 3290,
+   "y": 2227,
+   "w": 390,
+   "h": 1145,
+   "title": "4 · Error: PDF escaneado",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso5.dc.html": {
+   "x": 0,
+   "y": 4077,
+   "w": 390,
+   "h": 949,
+   "title": "5 · Declaraciones",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso5-incompleto.dc.html": {
+   "x": 470,
+   "y": 4077,
+   "w": 390,
+   "h": 1052,
+   "title": "5 · Declaraciones incompletas",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Paso6.dc.html": {
+   "x": 940,
+   "y": 4077,
+   "w": 390,
+   "h": 2025,
+   "title": "6 · Revisa y envía",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Envio-subiendo.dc.html": {
+   "x": 0,
+   "y": 6522,
+   "w": 390,
+   "h": 1631,
+   "title": "Envío · Subiendo",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Envio-reintentando.dc.html": {
+   "x": 470,
+   "y": 6522,
+   "w": 390,
+   "h": 1655,
+   "title": "Envío · Conexión interrumpida",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Envio-fallo.dc.html": {
+   "x": 940,
+   "y": 6522,
+   "w": 390,
+   "h": 1815,
+   "title": "Envío · Falló la subida",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Envio-cedula-repetida.dc.html": {
+   "x": 1410,
+   "y": 6522,
+   "w": 390,
+   "h": 1815,
+   "title": "Envío · Cédula repetida",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/movil/Envio-exito.dc.html": {
+   "x": 1880,
+   "y": 6522,
+   "w": 390,
+   "h": 1445,
+   "title": "Envío · Éxito",
+   "page": "movil",
+   "is_interactive": true
+  },
+  "form/escritorio/Paso1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 993,
+   "title": "Escritorio · 1 Categoría",
+   "page": "escritorio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "form/escritorio/Paso2.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1837,
+   "title": "Escritorio · 2 Tus datos",
+   "page": "escritorio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "form/escritorio/Paso4.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1411,
+   "title": "Escritorio · 4 Tu obra",
+   "page": "escritorio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "form/escritorio/Paso6.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1761,
+   "title": "Escritorio · 6 Revisa y envía",
+   "page": "escritorio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "form/escritorio/Exito.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1159,
+   "title": "Escritorio · Éxito",
+   "page": "escritorio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "correo/Participante.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 680,
+   "h": 1318,
+   "title": "Correo · Participante",
+   "page": "correo"
+  },
+  "correo/Representante.dc.html": {
+   "x": 760,
+   "y": 0,
+   "w": 680,
+   "h": 1409,
+   "title": "Correo · Representante",
+   "page": "correo"
+  },
+  "form/Componentes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2915,
+   "title": "Componentes del formulario",
+   "page": "componentes"
+  },
+  "admin/escritorio/Login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Inicio de sesión",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Login-error.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Inicio de sesión · error",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Login-cargando.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Inicio de sesión · cargando",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Login-recuperar.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Recuperar contraseña · enviado",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Inicio.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 1253,
+   "title": "Inicio",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Postulaciones.dc.html": {
+   "x": 0,
+   "y": 2993,
+   "w": 1440,
+   "h": 1920,
+   "title": "Lista · con datos",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Postulaciones-filtros.dc.html": {
+   "x": 1520,
+   "y": 2993,
+   "w": 1440,
+   "h": 900,
+   "title": "Lista · filtros y selección",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Postulaciones-cargando.dc.html": {
+   "x": 3040,
+   "y": 2993,
+   "w": 1440,
+   "h": 900,
+   "title": "Lista · cargando",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Postulaciones-vacia.dc.html": {
+   "x": 4560,
+   "y": 2993,
+   "w": 1440,
+   "h": 900,
+   "title": "Lista · sin postulaciones",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Postulaciones-sin-resultados.dc.html": {
+   "x": 6080,
+   "y": 2993,
+   "w": 1440,
+   "h": 900,
+   "title": "Lista · sin resultados",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Ficha.dc.html": {
+   "x": 0,
+   "y": 5333,
+   "w": 1440,
+   "h": 2986,
+   "title": "Ficha con alertas",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Ficha-menor.dc.html": {
+   "x": 1520,
+   "y": 5333,
+   "w": 1440,
+   "h": 2459,
+   "title": "Ficha · menor de edad (finalista)",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Ficha-descalificar.dc.html": {
+   "x": 3040,
+   "y": 5333,
+   "w": 1440,
+   "h": 2986,
+   "title": "Modal · descalificar",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Finalistas.dc.html": {
+   "x": 0,
+   "y": 8739,
+   "w": 1440,
+   "h": 1522,
+   "title": "Finalistas",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Finalistas-notificar.dc.html": {
+   "x": 1520,
+   "y": 8739,
+   "w": 1440,
+   "h": 1522,
+   "title": "Modal · notificar finalistas",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Ganadores.dc.html": {
+   "x": 3040,
+   "y": 8739,
+   "w": 1440,
+   "h": 1186,
+   "title": "Ganadores",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/escritorio/Exportar.dc.html": {
+   "x": 4560,
+   "y": 8739,
+   "w": 1440,
+   "h": 900,
+   "title": "Exportar",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "admin/movil/Login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 917,
+   "title": "Móvil · inicio de sesión",
+   "page": "admin-movil",
+   "is_interactive": true
+  },
+  "admin/movil/Inicio.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 2089,
+   "title": "Móvil · inicio",
+   "page": "admin-movil",
+   "is_interactive": true
+  },
+  "admin/movil/Postulaciones.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1788,
+   "title": "Móvil · lista en tarjetas",
+   "page": "admin-movil",
+   "is_interactive": true
+  },
+  "admin/movil/Ficha.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 4678,
+   "title": "Móvil · ficha",
+   "page": "admin-movil",
+   "is_interactive": true
+  },
+  "admin/Componentes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 5048,
+   "title": "Componentes del panel",
+   "page": "admin-componentes"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Movil.dc.html",
+  "form/movil/Paso1.dc.html",
+  "form/movil/Paso1-elegida.dc.html",
+  "form/movil/Paso2.dc.html",
+  "form/movil/Paso2-errores.dc.html",
+  "form/movil/Paso3.dc.html",
+  "form/movil/Paso4.dc.html",
+  "form/movil/Paso4-dentro.dc.html",
+  "form/movil/Paso4-bajo.dc.html",
+  "form/movil/Paso4-excede.dc.html",
+  "form/movil/Paso4-poema-paginas.dc.html",
+  "form/movil/Paso4-no-pdf.dc.html",
+  "form/movil/Paso4-pesado.dc.html",
+  "form/movil/Paso4-escaneado.dc.html",
+  "form/movil/Paso5.dc.html",
+  "form/movil/Paso5-incompleto.dc.html",
+  "form/movil/Paso6.dc.html",
+  "form/movil/Envio-subiendo.dc.html",
+  "form/movil/Envio-reintentando.dc.html",
+  "form/movil/Envio-fallo.dc.html",
+  "form/movil/Envio-cedula-repetida.dc.html",
+  "form/movil/Envio-exito.dc.html",
+  "form/escritorio/Paso1.dc.html",
+  "form/escritorio/Paso2.dc.html",
+  "form/escritorio/Paso4.dc.html",
+  "form/escritorio/Paso6.dc.html",
+  "form/escritorio/Exito.dc.html",
+  "correo/Participante.dc.html",
+  "correo/Representante.dc.html",
+  "form/Componentes.dc.html",
+  "admin/escritorio/Login.dc.html",
+  "admin/escritorio/Login-error.dc.html",
+  "admin/escritorio/Login-cargando.dc.html",
+  "admin/escritorio/Login-recuperar.dc.html",
+  "admin/escritorio/Inicio.dc.html",
+  "admin/escritorio/Postulaciones.dc.html",
+  "admin/escritorio/Postulaciones-filtros.dc.html",
+  "admin/escritorio/Postulaciones-cargando.dc.html",
+  "admin/escritorio/Postulaciones-vacia.dc.html",
+  "admin/escritorio/Postulaciones-sin-resultados.dc.html",
+  "admin/escritorio/Ficha.dc.html",
+  "admin/escritorio/Ficha-menor.dc.html",
+  "admin/escritorio/Ficha-descalificar.dc.html",
+  "admin/escritorio/Finalistas.dc.html",
+  "admin/escritorio/Finalistas-notificar.dc.html",
+  "admin/escritorio/Ganadores.dc.html",
+  "admin/escritorio/Exportar.dc.html",
+  "admin/movil/Login.dc.html",
+  "admin/movil/Inicio.dc.html",
+  "admin/movil/Postulaciones.dc.html",
+  "admin/movil/Ficha.dc.html",
+  "admin/Componentes.dc.html"
+ ],
+ "notes": {
+  "titulo": {
+   "x": 0,
+   "y": -300,
+   "text": "Landing · Píllaro se escribe",
+   "kind": "title1",
+   "maxW": 1910
+  },
+  "t_m1": {
+   "x": 0,
+   "y": -300,
+   "text": "Móvil · Pasos 1 a 3",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "movil"
+  },
+  "t_m2": {
+   "x": 0,
+   "y": 1927,
+   "text": "Móvil · Paso 4 · Tu obra: medidor y errores de archivo",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "movil"
+  },
+  "t_m3": {
+   "x": 0,
+   "y": 3777,
+   "text": "Móvil · Pasos 5 y 6",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "movil"
+  },
+  "t_m4": {
+   "x": 0,
+   "y": 6222,
+   "text": "Móvil · Estados del envío",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "movil"
+  },
+  "t_d": {
+   "x": 0,
+   "y": -300,
+   "text": "Escritorio · pasos 1, 2, 4, 6 y éxito",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "escritorio"
+  },
+  "t_c": {
+   "x": 0,
+   "y": -300,
+   "text": "Correo · participante y representante",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "correo"
+  },
+  "t_a1": {
+   "x": 0,
+   "y": -300,
+   "text": "Admin · Inicio de sesión",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "admin"
+  },
+  "t_a2": {
+   "x": 0,
+   "y": 1020,
+   "text": "Admin · Inicio",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "admin"
+  },
+  "t_a3": {
+   "x": 0,
+   "y": 2693,
+   "text": "Admin · Lista de postulaciones",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "admin"
+  },
+  "t_a4": {
+   "x": 0,
+   "y": 5033,
+   "text": "Admin · Ficha de postulación y modal",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "admin"
+  },
+  "t_a5": {
+   "x": 0,
+   "y": 8439,
+   "text": "Admin · Finalistas, ganadores y exportar",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "admin"
+  },
+  "t_am": {
+   "x": 0,
+   "y": -300,
+   "text": "Admin móvil · consulta rápida",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "admin-movil"
+  }
+ },
+ "designSystems": []
+}
