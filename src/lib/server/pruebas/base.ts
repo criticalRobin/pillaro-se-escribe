@@ -1,5 +1,5 @@
-/** Base de datos para los tests: Postgres embebido con la migración real. */
-import { readFile } from 'node:fs/promises';
+/** Base de datos para los tests: Postgres embebido con las migraciones reales. */
+import { readdir, readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import type { BaseDatos } from '../base-datos';
@@ -19,12 +19,10 @@ export async function crearBasePrueba(): Promise<BasePrueba> {
     alter default privileges in schema public grant all on tables to anon, authenticated;
     alter default privileges in schema public grant execute on functions to anon, authenticated;
   `);
-  await pg.exec(
-    await readFile(
-      new URL('../../../../supabase/migrations/0001_postulaciones.sql', import.meta.url),
-      'utf8',
-    ),
-  );
+  const carpeta = new URL('../../../../supabase/migrations/', import.meta.url);
+  for (const archivo of (await readdir(carpeta)).sort()) {
+    await pg.exec(await readFile(new URL(archivo, carpeta), 'utf8'));
+  }
   await pg.exec('grant usage on schema extensions to service_role; set role service_role;');
 
   return {

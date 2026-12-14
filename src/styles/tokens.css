@@ -193,6 +193,15 @@
   --marca-medidor-alto: 30px;
   --alto-subida: 14px;
 
+  /* Correos. src/lib/server/correos/html.ts los copia en cada estilo. */
+  --correo-ancho: 600px;
+  --correo-ancho-dato: 120px;
+  --correo-ancho-fecha: 210px;
+  --correo-fila: 7px;
+  --texto-correo-logo: 2.125rem;
+  --texto-correo-codigo: 2.875rem;
+  --texto-correo-lema: 1.5rem;
+
   /* Adornos de la pantalla de éxito */
   --exito-uno-y: 30px;
   --exito-uno-x: 4%;

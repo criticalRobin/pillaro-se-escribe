@@ -2,6 +2,7 @@
 import { HASH_SECRET } from 'astro:env/server';
 import { conectarS3 } from './archivos';
 import { conectarSupabase } from './base-datos';
+import { conectarGmail } from './correo';
 import type { Servicios } from './postulaciones';
 import { hashConClave } from './secretos';
 import { esHumano } from './turnstile';
@@ -15,6 +16,7 @@ export function obtenerServicios(): Servicios {
   servicios ??= {
     base: conectarSupabase(),
     archivos: conectarS3(),
+    correo: conectarGmail(),
     esHumano,
     hash: hashConClave(HASH_SECRET),
     ahora: Date.now,

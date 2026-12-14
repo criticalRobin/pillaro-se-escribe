@@ -11,9 +11,10 @@ Antes de empezar, copia `.env.example` como `.env`. Cada paso indica qué línea
 
 1. Crea un proyecto en [supabase.com](https://supabase.com), plan gratuito, región **East US (North Virginia)**.
 2. En **Authentication → Sign In / Providers**, desactiva el registro de usuarios nuevos.
-3. En **SQL Editor**, pega el contenido de `supabase/migrations/0001_postulaciones.sql` y ejecútalo.
+3. En **SQL Editor**, pega y ejecuta, uno por uno y en orden, los archivos de `supabase/migrations/`:
+   primero `0001_postulaciones.sql` y luego `0002_correos.sql`. Cada uno se ejecuta una sola vez.
 4. En la configuración del proyecto, copia:
-   - la URL del proyecto → `SUPABASE_URL`
+   - la URL del proyecto → `SUPABASE_URL`. Termina en `.supabase.co`, sin `/rest/v1/`
    - la clave secreta de servidor (`service_role` o `sb_secret_…`) → `SUPABASE_SERVICE_ROLE_KEY`
 
 > La clave secreta se salta toda la seguridad de las tablas. Nunca uses en su lugar la `anon` ni la `publishable`.
@@ -91,7 +92,21 @@ En **Management → Lifecycle rules**, crea dos:
 2. Dominios: `localhost` y el de Vercel.
 3. Copia la clave del sitio → `PUBLIC_TURNSTILE_SITE_KEY`, y la secreta → `TURNSTILE_SECRET_KEY`.
 
-## 4. Valores propios
+## 4. Gmail (correos de confirmación)
+
+Lo hace la persona dueña de la cuenta que va a enviar los correos. Esa dirección es la que verán los participantes.
+
+1. En [myaccount.google.com/security](https://myaccount.google.com/security), activa la **verificación en dos pasos**.
+2. En [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), crea una contraseña de aplicación llamada `Píllaro se escribe`. Google muestra 16 letras una sola vez.
+3. Completa `GMAIL_USER` con la dirección completa y `GMAIL_APP_PASSWORD` con esas 16 letras.
+
+> No es la contraseña de la cuenta, pero permite leer y enviar correos en su nombre: compártela solo en persona o con un gestor de contraseñas. Se puede anular en esa misma página cuando termine el concurso.
+
+Sin estas dos variables, las obras se reciben igual, pero no sale la confirmación. Cada envío queda anotado en la tabla `correos_log`: si falló, la columna `error` dice por qué (`EAUTH` es una contraseña equivocada).
+
+Gmail permite unos 500 correos al día.
+
+## 5. Valores propios
 
 Ejecuta esto dos veces y usa un resultado para `HASH_SECRET` y otro para `CRON_SECRET`:
 
@@ -101,7 +116,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 No cambies `HASH_SECRET` con el concurso abierto: las postulaciones a medio subir dejarían de poder confirmarse.
 
-## 5. Vercel
+## 6. Vercel
 
 Cuando toque publicar, copia las mismas variables en **Settings → Environment Variables**.
 Las que no empiezan por `PUBLIC_` deben marcarse como sensibles.

@@ -72,6 +72,14 @@ export function rangoLargo(inicio: string, fin: string): string {
   return `del ${desde} al ${b.dia} de ${b.mes} de ${b.anio}`;
 }
 
+/** "25 – 29 de diciembre", "28 de diciembre – 3 de enero" o "4 de enero". */
+export function rangoMedio(inicio: string, fin: string): string {
+  const a = partes(inicio);
+  const b = partes(fin);
+  if (a.mes !== b.mes || a.anio !== b.anio) return `${diaYMes(inicio)} – ${diaYMes(fin)}`;
+  return a.dia === b.dia ? diaYMes(fin) : `${a.dia} – ${diaYMes(fin)}`;
+}
+
 /** "4 de enero". */
 export function diaYMes(iso: string): string {
   const { dia, mes } = partes(iso);

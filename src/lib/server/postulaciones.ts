@@ -16,12 +16,15 @@ import { contarPalabras, evaluarExtension } from '../validation/extension';
 import { textoRevelaNombre } from '../validation/nombres';
 import type { Archivos } from './archivos';
 import type { BaseDatos } from './base-datos';
+import type { Correo } from './correo';
+import { avisarRecepcion } from './correos/avisar';
 import { empiezaComoPdf, leerPdf } from './pdf';
 import { crearToken, sha256 } from './secretos';
 
 export interface Servicios {
   base: BaseDatos;
   archivos: Archivos;
+  correo: Correo;
   esHumano(codigo: string, ip: string): Promise<boolean>;
   hash(valor: string): string;
   ahora(): number;
@@ -112,7 +115,7 @@ interface PorConfirmar {
 
 export async function confirmar(
   entrada: unknown,
-  { base, archivos, hash }: Servicios,
+  { base, archivos, correo, hash }: Servicios,
 ): Promise<RespuestaConfirmar> {
   const { data } = entradaConfirmar.safeParse(entrada);
   if (!data) return { ok: false, error: 'vencida' };
@@ -124,6 +127,12 @@ export async function confirmar(
     p_token_hash: tokenHash,
   });
   if (!fila) return { ok: false, error: 'vencida' };
+  const recibida = async (codigo: string, confirmadoEn: string): Promise<RespuestaConfirmar> => ({
+    ok: true,
+    codigo,
+    confirmadoEn: new Date(confirmadoEn).toISOString(),
+    correoEnviado: await avisarRecepcion(id, { base, correo }),
+  });
   if (!fila.pendiente && fila.codigo && fila.confirmado_en) {
     return recibida(fila.codigo, fila.confirmado_en);
   }
@@ -185,16 +194,6 @@ export async function limpiar({ base, archivos }: Servicios): Promise<number> {
   const claves = await base.llamar<string[]>('limpiar_pendientes', { p_horas: PENDIENTE_HORAS });
   await Promise.all(claves.map((clave) => borrarSinFallar(archivos, clave)));
   return claves.length;
-}
-
-function recibida(codigo: string, confirmadoEn: string): RespuestaConfirmar {
-  return {
-    ok: true,
-    codigo,
-    confirmadoEn: new Date(confirmadoEn).toISOString(),
-    // TODO: cambia cuando exista el correo de confirmación, en la próxima entrega.
-    correoEnviado: false,
-  };
 }
 
 /** Un archivo sobrante no debe arruinar una postulación: S3 borra `pendientes/` a diario. */

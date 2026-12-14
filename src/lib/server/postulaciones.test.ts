@@ -1,6 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { CIERRE_POSTULACIONES } from '../../config/concurso';
 import type { Archivos } from './archivos';
+import type { Correo } from './correo';
+import type { Mensaje } from './correos/confirmacion';
 import { confirmar, iniciar, limpiar, type Servicios } from './postulaciones';
 import { crearBasePrueba, type BasePrueba } from './pruebas/base';
 import { crearPdf, palabrasDePrueba } from './pruebas/pdf';
@@ -23,7 +25,27 @@ function archivosDePrueba(): Archivos & { objetos: Map<string, Uint8Array> } {
   };
 }
 
+/** Gmail de mentira: guarda lo enviado, o falla con las direcciones indicadas. */
+function correoDePrueba(): Correo & {
+  enviados: { para: string; mensaje: Mensaje }[];
+  fallan: Set<string>;
+} {
+  const enviados: { para: string; mensaje: Mensaje }[] = [];
+  const fallan = new Set<string>();
+  return {
+    enviados,
+    fallan,
+    async enviar(para, mensaje) {
+      if (fallan.has(para)) {
+        throw Object.assign(new Error(`rechazado: ${para}`), { codigo: 'EAUTH 535' });
+      }
+      enviados.push({ para, mensaje });
+    },
+  };
+}
+
 let base: BasePrueba;
+let correo: ReturnType<typeof correoDePrueba>;
 let archivos: ReturnType<typeof archivosDePrueba>;
 let servicios: Servicios;
 
@@ -36,9 +58,11 @@ beforeEach(async () => {
     delete from postulaciones; delete from intentos; update contadores set ultimo = 0;
   `);
   archivos = archivosDePrueba();
+  correo = correoDePrueba();
   servicios = {
     base,
     archivos,
+    correo,
     esHumano: async (codigo) => codigo === 'humano',
     hash: hashConClave('clave-de-prueba'),
     ahora: () => AHORA,
@@ -114,7 +138,7 @@ const filas = async (sql: string) => (await base.pg.query<Record<string, unknown
 describe('recorrido completo', () => {
   it('recibe un cuento y deja el archivo en su lugar definitivo', async () => {
     const { inicio, fin } = await postular(cuento);
-    expect(fin).toMatchObject({ ok: true, codigo: 'CUE-001', correoEnviado: false });
+    expect(fin).toMatchObject({ ok: true, codigo: 'CUE-001', correoEnviado: true });
     expect([...archivos.objetos.keys()]).toEqual([`obras/cuento/${inicio.id}.pdf`]);
 
     const [fila] = await filas('select * from postulaciones');
@@ -326,6 +350,75 @@ describe('alertas', () => {
   });
 });
 
+describe('correos de confirmación', () => {
+  const registro = () => filas('select tipo, enviado_en, error from correos_log order by id');
+
+  it('avisa a quien participa y lo anota', async () => {
+    await postular(cuento);
+    expect(correo.enviados.map(({ para }) => para)).toEqual(['diego@correo.com']);
+    expect(correo.enviados[0]?.mensaje.asunto).toBe('Recibimos tu obra · CUE-001');
+    const [anotado, ...otros] = await registro();
+    expect(anotado).toMatchObject({ tipo: 'confirmacion_participante', error: null });
+    expect(anotado?.enviado_en).toBeInstanceOf(Date);
+    expect(otros).toHaveLength(0);
+  });
+
+  it('avisa también al representante, si dejó su correo', async () => {
+    const datos = entradaMenor(poema);
+    await postular(poema, {
+      ...datos,
+      representante: {
+        ...(datos as never as { representante: object }).representante,
+        correo: 'rosa@correo.com',
+      },
+    });
+    expect(correo.enviados.map(({ para }) => para).sort()).toEqual([
+      'diego@correo.com',
+      'rosa@correo.com',
+    ]);
+    const suyo = correo.enviados.find(({ para }) => para === 'rosa@correo.com');
+    expect(suyo?.mensaje.asunto).toBe('Recibimos la obra de Diego · POE-001');
+  });
+
+  it('repetir la confirmación no manda el correo otra vez', async () => {
+    const { inicio } = await postular(cuento);
+    const pedido = { id: inicio.id, token: inicio.token };
+    expect(await confirmar(pedido, servicios)).toMatchObject({ correoEnviado: true });
+    expect(correo.enviados).toHaveLength(1);
+  });
+
+  it('dos confirmaciones a la vez mandan un solo correo', async () => {
+    const inicio = await iniciarBien(cuento);
+    await subir(inicio, cuento);
+    const pedido = { id: inicio.id, token: inicio.token };
+    await Promise.all([confirmar(pedido, servicios), confirmar(pedido, servicios)]);
+    expect(correo.enviados).toHaveLength(1);
+  });
+
+  it('si el correo falla, la obra queda recibida y el error se anota sin la dirección', async () => {
+    correo.fallan.add('diego@correo.com');
+    const { fin } = await postular(cuento);
+    expect(fin).toMatchObject({ ok: true, codigo: 'CUE-001', correoEnviado: false });
+    expect(await registro()).toEqual([
+      { tipo: 'confirmacion_participante', enviado_en: null, error: 'EAUTH 535' },
+    ]);
+  });
+
+  it('si falla el registro de correos, la obra queda recibida', async () => {
+    const llamar: BasePrueba['llamar'] = (funcion, parametros) =>
+      funcion === 'reservar_confirmacion'
+        ? Promise.reject(new Error('sin migración'))
+        : base.llamar(funcion, parametros);
+    const inicio = await iniciarBien(cuento);
+    await subir(inicio, cuento);
+    const fin = await confirmar(
+      { id: inicio.id, token: inicio.token },
+      { ...servicios, base: { llamar } },
+    );
+    expect(fin).toMatchObject({ ok: true, codigo: 'CUE-001', correoEnviado: false });
+  });
+});
+
 describe('limpiar', () => {
   it('borra solo las cargas abandonadas hace más de 2 horas', async () => {
     const { inicio: recibida } = await postular(cuento);
@@ -350,6 +443,7 @@ describe('permisos', () => {
         'obras_texto',
         'contadores',
         'intentos',
+        'correos_log',
       ]) {
         await expect(base.pg.query(`select * from ${tabla}`)).rejects.toThrow('permission denied');
       }
@@ -360,6 +454,8 @@ describe('permisos', () => {
         "confirmar_postulacion(gen_random_uuid(), 'x', 'x', 1, 1, 'x', '[]', 0.5)",
         'descartar_pendiente(gen_random_uuid())',
         'limpiar_pendientes(0)',
+        'reservar_confirmacion(gen_random_uuid())',
+        "registrar_correo(1, 'x')",
       ]) {
         await expect(base.pg.query(`select ${llamada}`)).rejects.toThrow('permission denied');
       }
@@ -372,7 +468,7 @@ describe('permisos', () => {
     const tablas = await filas(
       "select relname, relrowsecurity from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'",
     );
-    expect(tablas.length).toBeGreaterThanOrEqual(5);
+    expect(tablas.length).toBeGreaterThanOrEqual(6);
     expect(tablas.every(({ relrowsecurity }) => relrowsecurity)).toBe(true);
     expect(await filas('select * from pg_policies')).toHaveLength(0);
   });

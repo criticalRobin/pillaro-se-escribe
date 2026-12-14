@@ -6,6 +6,8 @@ import { loadEnv } from 'vite';
 
 // Solo se puede leer desde el servidor: si una isla lo importa, el build falla.
 const secreto = envField.string({ context: 'server', access: 'secret' });
+// Sin cuenta de correo, las obras se reciben igual: solo no sale la confirmación.
+const secretoOpcional = envField.string({ context: 'server', access: 'secret', optional: true });
 
 const { S3_BUCKET = '*', S3_REGION = 'us-east-1' } = loadEnv('', process.cwd(), 'S3_');
 const TURNSTILE = 'https://challenges.cloudflare.com';
@@ -58,6 +60,8 @@ export default defineConfig({
       S3_BUCKET: secreto,
       S3_ACCESS_KEY_ID: secreto,
       S3_SECRET_ACCESS_KEY: secreto,
+      GMAIL_USER: secretoOpcional,
+      GMAIL_APP_PASSWORD: secretoOpcional,
       HASH_SECRET: secreto,
       CRON_SECRET: secreto,
     },
