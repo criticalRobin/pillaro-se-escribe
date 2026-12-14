@@ -1,0 +1,77 @@
+---
+/** Etiqueta + título sobre pincelada. El contenido opcional va debajo del título. */
+interface Props {
+  id: string;
+  etiqueta: string;
+  titulo: string;
+  /** Nombre del borde en recortes.css, sin el prefijo `recorte-`. */
+  recorte: string;
+  centrado?: boolean;
+  /** Para secciones de fondo vino. */
+  oscuro?: boolean;
+  /** Sin separación abajo, cuando el contenedor ya la pone. */
+  pegado?: boolean;
+}
+
+const {
+  id,
+  etiqueta,
+  titulo,
+  recorte,
+  centrado = false,
+  oscuro = false,
+  pegado = false,
+} = Astro.props;
+---
+
+<div class:list={['encabezado-seccion', { centrado, oscuro, pegado }]}>
+  <p class="etiqueta">{etiqueta}</p>
+  <h2 {id} class:list={['titulo', `recorte-${recorte}`]}>
+    {titulo}
+  </h2>
+  <slot />
+</div>
+
+<style>
+  .encabezado-seccion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--encabezado-seccion-separacion);
+    margin-bottom: var(--encabezado-seccion-abajo);
+  }
+
+  .centrado {
+    align-items: center;
+    text-align: center;
+  }
+
+  .pegado {
+    margin-bottom: 0;
+  }
+
+  .titulo {
+    padding: var(--esp-16) var(--esp-48) var(--esp-20);
+    background: var(--color-vino);
+    color: var(--color-crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-h2);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .oscuro .etiqueta {
+    color: var(--color-ambar);
+  }
+
+  .oscuro .titulo {
+    background: var(--color-vino-oscuro);
+  }
+
+  @media (max-width: 760px) {
+    .titulo {
+      padding: var(--esp-12) var(--esp-32) var(--esp-15);
+    }
+  }
+</style>

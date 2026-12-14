@@ -1,0 +1,46 @@
+---
+import Pluma from './Pluma.astro';
+
+interface Props {
+  nombre: string;
+  etiqueta: string;
+  /** `claro` para fondos oscuros. */
+  tono?: 'vino' | 'claro';
+}
+
+const { nombre, etiqueta, tono = 'vino' } = Astro.props;
+---
+
+<a class:list={['logo', tono]} href="#inicio" aria-label={etiqueta}>
+  <Pluma class="logo-pluma" />
+  <span class="nombre">{nombre}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-10);
+    min-height: var(--toque);
+    color: var(--color-vino);
+    text-decoration: none;
+  }
+
+  .logo.claro {
+    --nervio: var(--color-vino);
+
+    color: var(--color-crema);
+  }
+
+  .logo :global(.logo-pluma) {
+    width: var(--pluma-logo-ancho);
+    height: var(--pluma-logo-alto);
+  }
+
+  .nombre {
+    font-family: var(--fuente-manuscrita);
+    font-size: var(--texto-logo);
+    line-height: 1;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "diablos",
+    "orden": 1,
+    "nombre": "Diablos",
+    "texto": "Con careta, cuernos y látigo, bailan en las calles y son el alma de la fiesta.",
+    "imagen": "../assets/landing/personaje-diablo.webp",
+    "alt": "Diablo con careta de cuernos, traje rojo y látigo",
+    "encuadre": "15"
+  },
+  {
+    "id": "parejas",
+    "orden": 2,
+    "nombre": "Parejas de línea",
+    "texto": "Hombres y mujeres elegantes que bailan en filas, marcando el paso de la comparsa.",
+    "imagen": "../assets/landing/personaje-pareja-de-linea.webp",
+    "alt": "Pareja de línea bailando con trajes tradicionales",
+    "encuadre": "40"
+  },
+  {
+    "id": "guarichas",
+    "orden": 3,
+    "nombre": "Guarichas",
+    "texto": "Personajes con careta y vestido colorido que acompañan a la partida.",
+    "imagen": "../assets/landing/personaje-guaricha.webp",
+    "alt": "Guaricha con careta de malla pintada y vestido de cintas",
+    "encuadre": "30"
+  },
+  {
+    "id": "capariches",
+    "orden": 4,
+    "nombre": "Capariches",
+    "texto": "Barrenderos que abren el camino a la comparsa con sus escobas.",
+    "imagen": "../assets/landing/personaje-capariche.webp",
+    "alt": "Capariche con careta, poncho y escoba",
+    "encuadre": "25"
+  },
+  {
+    "id": "musicos",
+    "orden": 5,
+    "nombre": "Músicos",
+    "texto": "La banda de pueblo que pone el ritmo a toda la celebración.",
+    "imagen": "../assets/landing/personaje-musicos.webp",
+    "alt": "Banda municipal de Santiago de Píllaro tocando en la fiesta",
+    "encuadre": "50"
+  }
+]

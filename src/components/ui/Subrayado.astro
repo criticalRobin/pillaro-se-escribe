@@ -1,0 +1,32 @@
+---
+interface Props {
+  largo?: boolean;
+}
+
+const { largo = false } = Astro.props;
+---
+
+<svg
+  class:list={['subrayado', { largo }]}
+  aria-hidden="true"
+  viewBox="0 0 180 14"
+  preserveAspectRatio="none"
+>
+  <path d="M3 9c40-6 90-8 174-4" stroke-width="6"></path>
+  <path d="M30 12c40-3 80-4 120-3" stroke-width="2.5" opacity=".7"></path>
+</svg>
+
+<style>
+  .subrayado {
+    display: block;
+    width: var(--subrayado-corto);
+    height: var(--subrayado-alto);
+    fill: none;
+    stroke: var(--color-ambar);
+    stroke-linecap: round;
+  }
+
+  .largo {
+    width: var(--subrayado-lema);
+  }
+</style>

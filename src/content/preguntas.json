@@ -1,0 +1,38 @@
+[
+  {
+    "id": "varias-categorias",
+    "orden": 1,
+    "pregunta": "¿Puedo participar en más de una categoría?",
+    "respuesta": "Sí, siempre que cumplas la edad de cada una y envíes una sola obra por categoría. Si tienes 18 años o más, puedes enviar un cuento y un reportaje."
+  },
+  {
+    "id": "convertir-pdf",
+    "orden": 2,
+    "pregunta": "¿Cómo convierto mi texto a PDF?",
+    "respuesta": "En Word: Archivo › Guardar como › PDF. En Google Docs: Archivo › Descargar › Documento PDF. En el celular, usa la opción Compartir o Imprimir › Guardar como PDF."
+  },
+  {
+    "id": "cambiar-obra",
+    "orden": 3,
+    "pregunta": "¿Puedo cambiar mi obra después de enviarla?",
+    "respuesta": "No. Una vez enviada, tu obra no se puede cambiar. Revisa bien el texto y el PDF antes de pulsar «Enviar mi obra»."
+  },
+  {
+    "id": "menor-de-edad",
+    "orden": 4,
+    "pregunta": "Soy menor de edad, ¿qué necesito?",
+    "respuesta": "Tu madre, padre o representante legal debe llenar sus datos en el formulario y marcar la casilla de consentimiento. Tenlo a mano cuando postules."
+  },
+  {
+    "id": "confirmacion",
+    "orden": 5,
+    "pregunta": "¿Cómo sé que mi obra llegó?",
+    "respuesta": "Al terminar verás tu código de confirmación en pantalla y te lo enviaremos por correo. Si no lo ves, revisa también la carpeta de spam."
+  },
+  {
+    "id": "nombre",
+    "orden": 6,
+    "pregunta": "¿Dónde pongo mi nombre?",
+    "respuesta": "Solo en el formulario. En el PDF escribe únicamente el título, la categoría y tu seudónimo, para que el jurado lea sin saber quién escribió."
+  }
+]

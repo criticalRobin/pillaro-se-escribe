@@ -1,0 +1,33 @@
+---
+import { ICONOS, type NombreIcono } from './iconos';
+
+interface Props {
+  nombre: NombreIcono;
+  /** Lado en px, dentro de la escala del diseño. */
+  tamano?: 20 | 22 | 24 | 26 | 28 | 32;
+  grosor?: 1.75 | 2 | 2.25 | 2.5;
+  class?: string;
+}
+
+const { nombre, tamano = 22, grosor = 1.75, class: clase } = Astro.props;
+---
+
+<svg
+  class:list={['icono', clase]}
+  aria-hidden="true"
+  width={tamano}
+  height={tamano}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={grosor}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={ICONOS[nombre]}
+/>
+
+<style>
+  .icono {
+    flex-shrink: 0;
+  }
+</style>
