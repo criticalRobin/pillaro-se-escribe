@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# El paquete de diseño se guarda byte a byte, sin convertir saltos de línea.
+design/** -text
+design/README.md text
+*.webp binary
