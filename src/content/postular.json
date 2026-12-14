@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "titulo": "Postula tu obra · Píllaro se escribe",
+    "descripcion": "Concurso de Literatura y Tradición sobre la Diablada Pillareña. Cantón Santiago de Píllaro, Tungurahua, Ecuador."
+  },
+  "encabezado": {
+    "enlaces": "Enlaces",
+    "inicio": "Volver al inicio",
+    "inicioCorto": "Inicio",
+    "bases": "Ver bases",
+    "basesCorto": "Bases",
+    "pestanaNueva": "(se abre en una pestaña nueva)"
+  },
+  "portada": {
+    "titulo": "Postula tu obra",
+    "bajada": "Te tomará unos 5 minutos. Ten listo tu PDF."
+  },
+  "progreso": {
+    "nombre": "Progreso del formulario",
+    "pasoDe": "Paso {numero} de {total}",
+    "completado": "(completado)",
+    "actual": "(paso actual)",
+    "pasos": {
+      "categoria": "Categoría",
+      "datos": "Tus datos",
+      "representante": "Representante",
+      "obra": "Tu obra",
+      "declaraciones": "Declaraciones",
+      "revision": "Revisa y envía"
+    }
+  },
+  "guardado": "Guardamos lo que llevas en este dispositivo",
+  "navegacion": {
+    "nombre": "Navegación del formulario",
+    "atras": "Atrás",
+    "continuar": "Continuar",
+    "enviar": "Enviar mi obra"
+  },
+  "lateral": {
+    "nombre": "Resumen y ayuda",
+    "titulo": "Tu postulación",
+    "ayuda": "Ayuda para este paso",
+    "categoria": "Categoría",
+    "participante": "Participante",
+    "representante": "Representante",
+    "obra": "Obra",
+    "archivo": "Archivo",
+    "consejos": {
+      "categoria": [
+        "Elige según tu edad al momento de postular.",
+        "Si tienes de 12 a 17 años, participas en Poesía.",
+        "Si llegaste desde una tarjeta de la página principal, tu categoría ya está elegida."
+      ],
+      "datos": [
+        "Escribe tus nombres tal como aparecen en tu cédula.",
+        "Revisa bien tu correo: ahí llega tu código.",
+        "Tu nombre no aparece en tu obra: el jurado solo verá tu seudónimo."
+      ],
+      "representante": [],
+      "obra": [
+        "Guarda tu documento como PDF desde Word o Google Docs.",
+        "Escribe dentro del PDF el título, la categoría y tu seudónimo.",
+        "No escribas tu nombre real en el documento."
+      ],
+      "declaraciones": [],
+      "revision": [
+        "Revisa cada bloque. Puedes volver a cualquier paso con «Editar».",
+        "Después de enviar no podrás cambiar tu obra."
+      ]
+    }
+  },
+  "categoria": {
+    "titulo": "¿En qué categoría participas?",
+    "nota": "Puedes participar con una obra por categoría.",
+    "opciones": {
+      "poesia": {
+        "nombre": "Poesía",
+        "publico": "Jóvenes escritores",
+        "icono": "pluma",
+        "edad": "{edadMin} a {edadMax} años",
+        "extension": "{paginasMax} página, hasta {palabrasMax} palabras",
+        "rango": "Poesía: hasta {palabrasMax} palabras, en {paginasMax} página"
+      },
+      "cuento": {
+        "nombre": "Cuento",
+        "publico": "Adultos",
+        "icono": "libro",
+        "edad": "{edadMin} años o más",
+        "extension": "{palabrasMin} a {palabrasMax} palabras",
+        "rango": "Cuento: {palabrasMin} a {palabrasMax} palabras"
+      },
+      "reportaje": {
+        "nombre": "Reportaje",
+        "publico": "Adultos",
+        "icono": "periodico",
+        "edad": "{edadMin} años o más",
+        "extension": "{palabrasMin} a {palabrasMax} palabras",
+        "rango": "Reportaje: {palabrasMin} a {palabrasMax} palabras"
+      }
+    }
+  },
+  "datos": {
+    "titulo": "Tus datos",
+    "bajada": "Los usamos para contactarte. El jurado no los verá.",
+    "nombres": "Nombres",
+    "apellidos": "Apellidos",
+    "cedula": "Número de cédula",
+    "cedulaAyuda": "La usamos solo para verificar tu edad y que no haya postulaciones repetidas.",
+    "nacimiento": "Fecha de nacimiento",
+    "dia": "Día",
+    "mes": "Mes",
+    "anio": "Año",
+    "menor": "Como eres menor de edad, en el siguiente paso te pediremos los datos de tu representante.",
+    "edadMenores": {
+      "fuerte": "Para {categoria} debes tener entre {edadMin} y {edadMax} años.",
+      "resto": "Si tienes 18 o más, elige Cuento o Reportaje."
+    },
+    "edadAdultos": {
+      "fuerte": "Para {categoria} debes tener {edadMin} años o más.",
+      "resto": "Si tienes entre 12 y 17, elige Poesía."
+    },
+    "cambiarCategoria": "Cambiar categoría",
+    "correo": "Correo electrónico",
+    "correoAyuda": "Aquí te llegará tu código de confirmación.",
+    "correoRepetido": "Confirma tu correo",
+    "celular": "Celular",
+    "celularNombre": "Celular, después del 09",
+    "institucion": "Unidad educativa",
+    "institucionVacia": "Elige tu unidad educativa",
+    "institucionBuscar": "Buscar unidad educativa",
+    "institucionOtra": "Otra (no está en la lista)",
+    "institucionNombre": "Escribe el nombre de tu unidad educativa"
+  },
+  "representante": {
+    "titulo": "Datos de tu representante",
+    "bajada": "Tu mamá, papá o tutor legal debe autorizar tu participación.",
+    "nombres": "Nombres y apellidos del representante",
+    "cedula": "Cédula del representante",
+    "parentesco": "Parentesco",
+    "parentescos": {
+      "madre": "Madre",
+      "padre": "Padre",
+      "tutor": "Tutor/a legal",
+      "otro": "Otro"
+    },
+    "celular": "Celular",
+    "correo": "Correo electrónico",
+    "opcional": "(opcional)",
+    "correoAyuda": "Le enviaremos una copia de la confirmación.",
+    "consentimiento": "Como representante legal, autorizo la participación de mi representado/a en el concurso y el tratamiento de sus datos según la [política de privacidad](/privacidad)."
+  },
+  "obra": {
+    "titulo": "Tu obra",
+    "nombre": "Título de la obra",
+    "seudonimo": "Seudónimo",
+    "seudonimoAyuda": "Es el nombre con el que el jurado conocerá tu obra. No uses tu nombre real.",
+    "aviso": "Tu PDF debe incluir el título, la categoría y tu seudónimo. No escribas tu nombre dentro del documento.",
+    "archivo": "Archivo PDF de tu obra",
+    "arrastra": "Arrastra tu PDF aquí o",
+    "arrastraOtro": "Arrastra otro PDF aquí o",
+    "eligeEnlace": "elige un archivo",
+    "sube": "Sube tu obra en PDF",
+    "elegir": "Elegir archivo",
+    "elegirOtro": "Elegir otro archivo",
+    "cambiar": "Cambiar archivo",
+    "suelta": "Suelta tu PDF aquí",
+    "limites": "Solo PDF · máximo {maximo}",
+    "leyendo": "Leyendo tu PDF…",
+    "pagina": "página",
+    "paginas": "páginas",
+    "palabras": "palabras",
+    "medidor": "Medidor de extensión",
+    "extension": "Extensión de tu obra",
+    "dentro": "¡Perfecto! Tu obra cumple con la extensión.",
+    "dentroCorto": "{palabras} palabras: dentro del límite.",
+    "bajo": "Tu obra tiene {palabras} palabras. El mínimo sugerido es {minimo}. Puedes enviarla, pero el jurado valora el cumplimiento de requisitos.",
+    "sobre": "Tu obra tiene {palabras} palabras. El máximo es {maximo}. Puedes enviarla, pero el jurado valora el cumplimiento de requisitos.",
+    "excede": "Tu obra tiene {palabras} palabras y el máximo es {maximo}. Recórtala y vuelve a subirla.",
+    "excedeNota": "Recorta tu obra para continuar.",
+    "excedePaginas": "Tu poema ocupa {paginas} páginas. Debe caber en {maximo}.",
+    "excedePaginasNota": "Ajusta tu poema a {maximo} página para continuar.",
+    "errores": {
+      "no_pdf": "Este archivo no es un PDF. Guarda tu documento como PDF desde Word o Google Docs.",
+      "pesado": "Tu archivo pesa {peso} y el máximo es {maximo}.",
+      "ilegible": "No pudimos leer el texto de tu PDF. Parece una imagen escaneada. Expórtalo directamente desde Word o Google Docs.",
+      "lectura": "No pudimos revisar tu archivo. Comprueba tu conexión y vuelve a elegirlo."
+    },
+    "comoLoHago": "¿Cómo lo hago?",
+    "guia": {
+      "nombre": "Cómo guardar tu documento como PDF",
+      "titulo": "Cómo guardar tu obra en PDF",
+      "cerrar": "Cerrar",
+      "pasos": [
+        {
+          "donde": "En Word:",
+          "como": "Archivo › Guardar como › elige «PDF» en el tipo de archivo."
+        },
+        {
+          "donde": "En Google Docs:",
+          "como": "Archivo › Descargar › Documento PDF."
+        },
+        {
+          "donde": "En el celular:",
+          "como": "abre tu documento, toca Compartir o Imprimir y elige «Guardar como PDF»."
+        }
+      ]
+    }
+  },
+  "declaraciones": {
+    "titulo": "Antes de enviar, confirma que:",
+    "grupo": "Declaraciones",
+    "faltanFuerte": "Debes confirmar las 5 declaraciones para continuar.",
+    "faltan": "Te faltan {cuantas}.",
+    "faltaUna": "Te falta 1.",
+    "textos": {
+      "original": "Mi obra es original e inédita: la escribí yo y no ha sido publicada antes.",
+      "sin_ia": "No usé inteligencia artificial para escribirla.",
+      "sin_plagio": "Mi obra no contiene plagio.",
+      "difusion": "Autorizo la difusión cultural de mi obra si es seleccionada, siempre con reconocimiento de mi autoría.",
+      "bases": "Leí y acepto las [bases del concurso](/bases) y la [política de privacidad](/privacidad)."
+    }
+  },
+  "revision": {
+    "titulo": "Revisa y envía",
+    "editar": "Editar",
+    "categoria": "Categoría",
+    "extension": "Extensión",
+    "datos": "Tus datos",
+    "nombre": "Nombre",
+    "cedula": "Cédula",
+    "nacimiento": "Nacimiento",
+    "correo": "Correo",
+    "celular": "Celular",
+    "institucion": "Unidad educativa",
+    "representante": "Representante",
+    "parentesco": "Parentesco",
+    "obra": "Tu obra",
+    "tituloObra": "Título",
+    "seudonimo": "Seudónimo",
+    "archivo": "Archivo",
+    "declaraciones": "Confirmaste las 5 declaraciones.",
+    "revisarlas": "Revisarlas",
+    "definitivo": "Después de enviar no podrás cambiar tu obra. Revisa que todo esté bien.",
+    "verificacion": {
+      "nombre": "Verificación anti-robots",
+      "detalle": "Protección anti-robots",
+      "lista": "Verificación de seguridad completada",
+      "en_curso": "Verificando la seguridad…",
+      "fallida": "No pudimos completar la verificación. Recarga la página e inténtalo otra vez."
+    }
+  },
+  "envio": {
+    "subiendo": "Subiendo tu obra…",
+    "noCierres": "No cierres esta página",
+    "interrumpida": "Se interrumpió la conexión. Intentando de nuevo…",
+    "reintento": "Reintento {numero} de {total}",
+    "fallo": "No pudimos subir tu obra. Revisa tu conexión e inténtalo otra vez. Tus datos siguen guardados.",
+    "repetida": "Esta cédula ya tiene una obra registrada en {categoria}. Puedes participar en otra categoría.",
+    "limite": "Recibimos muchos intentos seguidos. Espera una hora y vuelve a probar. Tus datos siguen guardados.",
+    "servidor": "No pudimos registrar tu obra. Inténtalo otra vez en unos minutos. Tus datos siguen guardados.",
+    "cerrada": "La recepción de obras cerró el {fecha}.",
+    "reintentar": "Reintentar",
+    "otraCategoria": "Elegir otra categoría"
+  },
+  "exito": {
+    "etiqueta": "Postulación completada",
+    "titulo": "¡Tu obra fue recibida!",
+    "codigo": "Tu código",
+    "copiar": "Copiar código",
+    "copiado": "Código copiado",
+    "nombreObra": "Título",
+    "categoria": "Categoría",
+    "seudonimo": "Seudónimo",
+    "recibida": "Recibida",
+    "correo": "Te enviamos la confirmación a tu correo. Si no la ves, revisa la carpeta de spam.",
+    "siguientes": "Próximos pasos",
+    "evaluacion": "Evaluación",
+    "finalistas": "Finalistas notificados por correo",
+    "gala": "Gala el {fecha}",
+    "inicio": "Volver al inicio",
+    "compartir": "Compartir en redes",
+    "enlaceCopiado": "Enlace copiado",
+    "compartirTexto": "¡Porque nuestras tradiciones también se escriben!"
+  },
+  "errores": {
+    "vacio": "Completa este campo para continuar.",
+    "corto": "Completa este campo para continuar.",
+    "largo": "Es demasiado largo. Escribe una versión más corta.",
+    "cedula_digitos": "Revisa tu cédula: debe tener 10 dígitos.",
+    "cedula_invalida": "Revisa tu cédula: el número no es válido.",
+    "fecha_invalida": "Revisa tu fecha: no coincide con la edad de la categoría.",
+    "edad": "Revisa tu fecha: no coincide con la edad de la categoría.",
+    "correo_invalido": "Revisa tu correo: parece que le falta algo.",
+    "correo_distinto": "Los correos no coinciden.",
+    "celular": "Escribe tu celular con 10 dígitos, empezando por 09.",
+    "seudonimo_nombre": "Tu seudónimo no puede llevar tu nombre ni tu apellido.",
+    "archivo": "Completa este campo para continuar.",
+    "casilla": "Completa este campo para continuar."
+  }
+}

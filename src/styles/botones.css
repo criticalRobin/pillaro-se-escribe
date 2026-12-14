@@ -1,0 +1,93 @@
+/* Botones y píldoras, compartidos entre los componentes de Astro y las islas de Angular. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-10);
+  min-height: var(--toque-grande);
+  padding: var(--esp-12) var(--esp-26);
+  border: var(--borde) solid transparent;
+  border-radius: var(--radio-pildora);
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: var(--texto-15);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.boton-primario {
+  background: var(--color-vino);
+  color: var(--color-crema);
+}
+
+.boton-primario:hover {
+  background: var(--color-vino-oscuro);
+}
+
+.boton-secundario {
+  background: transparent;
+  border-color: var(--color-vino);
+  color: var(--color-vino);
+}
+
+.boton-secundario:hover {
+  background: var(--color-vino);
+  color: var(--color-crema);
+}
+
+.boton-ambar {
+  background: var(--color-ambar);
+  color: var(--color-tinta);
+}
+
+.boton-ambar:hover {
+  background: var(--color-crema);
+}
+
+.boton-chico {
+  min-height: var(--toque);
+  padding: var(--esp-8) var(--esp-20);
+  font-size: var(--texto-13);
+}
+
+.boton-bloque {
+  width: 100%;
+  padding: var(--esp-12) var(--esp-18);
+  font-size: var(--texto-14);
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Parece inactivo, pero sigue recibiendo el foco y el clic para explicar qué falta. */
+.boton-inactivo,
+.boton-inactivo:hover {
+  background: var(--color-pergamino);
+  color: var(--color-tinta-70);
+  cursor: not-allowed;
+}
+
+.boton-mini {
+  min-height: var(--toque);
+  padding: var(--esp-8) var(--esp-16);
+  font-size: var(--texto-13);
+}
+
+button.boton {
+  cursor: pointer;
+}
+
+.pildora {
+  display: inline-block;
+  padding: var(--esp-6) var(--esp-12);
+  border-radius: var(--radio-pildora);
+  background: var(--color-vino);
+  color: var(--color-crema);
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: var(--texto-12);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

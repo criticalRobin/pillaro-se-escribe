@@ -6,12 +6,15 @@ interface Props {
   etiqueta: string;
   /** `claro` para fondos oscuros. */
   tono?: 'vino' | 'claro';
+  href?: string;
+  /** Más pequeño, para el encabezado del formulario. */
+  compacto?: boolean;
 }
 
-const { nombre, etiqueta, tono = 'vino' } = Astro.props;
+const { nombre, etiqueta, tono = 'vino', href = '#inicio', compacto = false } = Astro.props;
 ---
 
-<a class:list={['logo', tono]} href="#inicio" aria-label={etiqueta}>
+<a class:list={['logo', tono, { compacto }]} {href} aria-label={etiqueta}>
   <Pluma class="logo-pluma" />
   <span class="nombre">{nombre}</span>
 </a>
@@ -35,6 +38,15 @@ const { nombre, etiqueta, tono = 'vino' } = Astro.props;
   .logo :global(.logo-pluma) {
     width: var(--pluma-logo-ancho);
     height: var(--pluma-logo-alto);
+  }
+
+  .compacto :global(.logo-pluma) {
+    width: var(--pluma-logo-formulario-ancho);
+    height: var(--pluma-logo-formulario-alto);
+  }
+
+  .compacto .nombre {
+    font-size: var(--texto-logo-formulario);
   }
 
   .nombre {

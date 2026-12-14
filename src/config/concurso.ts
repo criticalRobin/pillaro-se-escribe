@@ -90,3 +90,10 @@ export const BORRADOR_HORAS = 24;
 
 /** TODO: versión de las bases que acepta cada participante. Se actualiza al publicar /bases. */
 export const VERSION_BASES = 'borrador-2026-12';
+
+/** Palabras que abarca el medidor de extensión de punta a punta. */
+export const ESCALA_MEDIDOR = {
+  poesia: 130,
+  cuento: 1100,
+  reportaje: 1100,
+} as const satisfies Record<IdCategoria, number>;

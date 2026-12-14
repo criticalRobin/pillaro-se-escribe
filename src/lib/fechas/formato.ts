@@ -1,6 +1,6 @@
 import { ZONA_HORARIA } from '../../config/concurso';
 
-const MESES = [
+export const MESES = [
   'enero',
   'febrero',
   'marzo',

@@ -23,70 +23,11 @@ const {
 } = Astro.props;
 ---
 
-<a {href} class:list={['boton', variante, forma, clase]} data-solo-fase={soloFase}>
+<a
+  {href}
+  class:list={['boton', `boton-${variante}`, forma !== 'normal' && `boton-${forma}`, clase]}
+  data-solo-fase={soloFase}
+>
   <slot />
   {icono && <Icono nombre={icono} tamano={20} grosor={2} />}
 </a>
-
-<style>
-  .boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--esp-10);
-    min-height: var(--toque-grande);
-    padding: var(--esp-12) var(--esp-26);
-    border: var(--borde) solid transparent;
-    border-radius: var(--radio-pildora);
-    font-family: var(--fuente-titulos);
-    font-weight: 800;
-    font-size: var(--texto-15);
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .primario {
-    background: var(--color-vino);
-    color: var(--color-crema);
-  }
-
-  .primario:hover {
-    background: var(--color-vino-oscuro);
-  }
-
-  .secundario {
-    border-color: var(--color-vino);
-    color: var(--color-vino);
-  }
-
-  .secundario:hover {
-    background: var(--color-vino);
-    color: var(--color-crema);
-  }
-
-  .ambar {
-    background: var(--color-ambar);
-    color: var(--color-tinta);
-  }
-
-  .ambar:hover {
-    background: var(--color-crema);
-  }
-
-  .chico {
-    min-height: var(--toque);
-    padding: var(--esp-8) var(--esp-20);
-    font-size: var(--texto-13);
-  }
-
-  .bloque {
-    width: 100%;
-    padding: var(--esp-12) var(--esp-18);
-    font-size: var(--texto-14);
-    letter-spacing: 0.04em;
-    text-align: center;
-    white-space: normal;
-  }
-</style>

@@ -1,11 +1,24 @@
 ---
+import { getEntry } from 'astro:content';
+import '@/styles/formulario.css';
+import EncabezadoFormulario from '@/components/postular/EncabezadoFormulario.astro';
+import instituciones from '@/content/instituciones.json';
+import textos from '@/content/postular.json';
 import { FormularioComponent } from '@/islands/postular/formulario.component';
 import Base from '@/layouts/Base.astro';
 
+const landing = await getEntry('paginas', 'landing');
+if (!landing) throw new Error('Falta src/content/paginas/landing.json');
+
 // astro check no conoce los inputs de Angular; por eso van como objeto.
-const propiedades = { titulo: 'hola' };
+const propiedades = { textos, instituciones: instituciones.map(({ nombre }) => nombre) };
 ---
 
-<Base titulo="Postula tu obra" descripcion="x">
-  <FormularioComponent client:load {...propiedades} />
+<Base titulo={textos.meta.titulo} descripcion={textos.meta.descripcion}>
+  <div class="formulario">
+    <EncabezadoFormulario textos={textos.encabezado} marca={landing.data.marca} />
+    <main>
+      <FormularioComponent client:load {...propiedades} />
+    </main>
+  </div>
 </Base>
