@@ -105,3 +105,11 @@ No cambies `HASH_SECRET` con el concurso abierto: las postulaciones a medio subi
 
 Cuando toque publicar, copia las mismas variables en **Settings → Environment Variables**.
 Las que no empiezan por `PUBLIC_` deben marcarse como sensibles.
+
+La limpieza de cargas abandonadas corre cada hora con Vercel Schedules (`schedules` en `vercel.json`), que está en beta.
+Vercel se identifica con `CRON_SECRET`: sin esa variable, la tarea responde 401 y no borra nada.
+Si el despliegue rechaza esa clave, cámbiala por un cron diario:
+
+```json
+"crons": [{ "path": "/api/tareas/limpiar", "schedule": "0 8 * * *" }]
+```
