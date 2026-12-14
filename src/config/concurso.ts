@@ -63,3 +63,30 @@ export const REDES: readonly { nombre: string; url: string | null }[] = [
   { nombre: 'Instagram', url: null },
   { nombre: 'TikTok', url: null },
 ];
+
+/** Margen sobre el máximo de palabras: el PDF también lleva título, categoría y seudónimo. */
+export const MARGEN_PALABRAS = 0.1;
+
+/** Con menos palabras que estas se asume que el PDF es una imagen escaneada. */
+export const PALABRAS_LEGIBLES = 20;
+
+export const ARCHIVO_MAX_BYTES = 5 * 1024 * 1024;
+export const TITULO_MAX = 150;
+export const SEUDONIMO_MAX = 60;
+
+/** Minutos que sirve el permiso para subir el PDF a S3. */
+export const SUBIDA_MINUTOS = 15;
+export const REINTENTOS_SUBIDA = 3;
+
+/** Una postulación sin PDF confirmado se borra después de estas horas. */
+export const PENDIENTE_HORAS = 2;
+
+/** Intentos de postulación por hora. Un colegio entero puede compartir una sola IP. */
+export const LIMITE_POR_IP = 60;
+export const LIMITE_POR_CEDULA = 5;
+
+/** Horas que se conserva el borrador del formulario en el dispositivo. */
+export const BORRADOR_HORAS = 24;
+
+/** TODO: versión de las bases que acepta cada participante. Se actualiza al publicar /bases. */
+export const VERSION_BASES = 'borrador-2026-12';
