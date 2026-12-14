@@ -1,0 +1,161 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import FotoEnmarcada from '../ui/FotoEnmarcada.astro';
+import Icono from '../ui/Icono.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['diablada'];
+}
+
+const { etiqueta, titulo, texto, dato, foto, personajes: tituloPersonajes } = Astro.props.textos;
+const personajes = (await getCollection('personajes')).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<section class="seccion" id="diablada" aria-labelledby="titulo-diablada">
+  <div class="contenedor">
+    <div class="rejilla-2 al-centro presentacion">
+      <div>
+        <EncabezadoSeccion id="titulo-diablada" recorte="h2-diablada" {etiqueta} {titulo} />
+        <p class="entradilla">{texto}</p>
+        <p class="dato">
+          <Icono nombre="estrella" tamano={24} class="estrella" />
+          <span>{dato}</span>
+        </p>
+      </div>
+      <FotoEnmarcada recorte="foto-diablada" giro="diablada" leyenda={foto.leyenda}>
+        <Picture
+          class="foto"
+          src={foto.imagen}
+          alt={foto.alt}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[400, 640]}
+          sizes="(max-width: 760px) 100vw, 560px"
+        />
+      </FotoEnmarcada>
+    </div>
+    <p class="titulo-3 en-tinta subtitulo">{tituloPersonajes}</p>
+    <div class="personajes">
+      {personajes.map(({ id, data }) => (
+        <article class="personaje">
+          <div class:list={['papel', `recorte-personaje-${id}`]}>
+            <Picture
+              class={`retrato encuadre-${data.encuadre}`}
+              src={data.imagen}
+              alt={data.alt}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[220, 400]}
+              sizes="(max-width: 760px) 45vw, 204px"
+            />
+          </div>
+          <h3 class="nombre">{data.nombre}</h3>
+          <p class="texto">{data.texto}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .presentacion {
+    margin-bottom: var(--esp-56);
+  }
+
+  .dato {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-12);
+    margin-top: var(--esp-22);
+    padding: var(--esp-14) var(--esp-18);
+    border-radius: var(--radio-16);
+    background: var(--color-pergamino);
+    font-weight: 600;
+    font-size: var(--texto-17);
+  }
+
+  .dato :global(.estrella) {
+    color: var(--color-vino);
+  }
+
+  .seccion :global(.foto) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .subtitulo {
+    margin-bottom: var(--esp-20);
+  }
+
+  .personajes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--esp-20);
+  }
+
+  .personaje {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-12);
+  }
+
+  .papel {
+    padding: var(--esp-10) var(--esp-10) var(--esp-12);
+    background: var(--color-pergamino);
+  }
+
+  .papel :global(.retrato) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .papel :global(.encuadre-15) {
+    object-position: 50% 15%;
+  }
+
+  .papel :global(.encuadre-25) {
+    object-position: 50% 25%;
+  }
+
+  .papel :global(.encuadre-30) {
+    object-position: 50% 30%;
+  }
+
+  .papel :global(.encuadre-40) {
+    object-position: 50% 40%;
+  }
+
+  .nombre {
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-18);
+    line-height: 1.2;
+  }
+
+  .texto {
+    font-size: var(--texto-16);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 760px) {
+    .personajes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--esp-14);
+    }
+
+    .personaje:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      max-width: 50%;
+    }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { CORREO_CONTACTO } from '@/config/concurso';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import Icono from '../ui/Icono.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['preguntas'];
+}
+
+const { etiqueta, titulo, otra } = Astro.props.textos;
+const preguntas = (await getCollection('preguntas')).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+  <div class="contenedor">
+    <EncabezadoSeccion id="titulo-preguntas" recorte="h2-preguntas" centrado {etiqueta} {titulo} />
+    <div class="lista">
+      {preguntas.map(({ data }, i) => (
+        <details class="pregunta" name="preguntas" open={i === 0}>
+          <summary>
+            <h3>{data.pregunta}</h3>
+            <span class="flecha">
+              <Icono nombre="desplegar" tamano={20} grosor={2.25} />
+            </span>
+          </summary>
+          <p class="respuesta">{data.respuesta}</p>
+        </details>
+      ))}
+    </div>
+    <p class="otra">
+      {otra} <a href={`mailto:${CORREO_CONTACTO}`}>{CORREO_CONTACTO}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-14);
+    max-width: var(--ancho-preguntas);
+    margin: 0 auto;
+  }
+
+  .pregunta {
+    overflow: hidden;
+    border-radius: var(--radio-18);
+    background: var(--color-pergamino);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-16);
+    min-height: var(--alto-pregunta);
+    padding: var(--esp-16) var(--esp-24);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--color-vino);
+  }
+
+  /* El anillo va por dentro: la tarjeta recorta lo que se sale. */
+  summary:focus-visible {
+    outline-offset: calc(-1 * var(--foco-separacion));
+    border-radius: var(--radio-18);
+  }
+
+  h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-pregunta);
+    line-height: 1.3;
+  }
+
+  .flecha {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--circulo-36);
+    height: var(--circulo-36);
+    border-radius: var(--radio-circulo);
+    background: var(--color-crema);
+    color: var(--color-vino);
+    transition: transform var(--transicion);
+  }
+
+  .pregunta[open] .flecha {
+    background: var(--color-vino);
+    color: var(--color-crema);
+    transform: rotate(180deg);
+  }
+
+  .respuesta {
+    max-width: var(--ancho-texto);
+    padding: 0 var(--esp-24) var(--esp-22);
+    font-size: var(--texto-respuesta);
+  }
+
+  .otra {
+    margin-top: var(--esp-32);
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    summary {
+      padding: var(--esp-14) var(--esp-18);
+    }
+
+    .respuesta {
+      padding: 0 var(--esp-18) var(--esp-20);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flecha {
+      transition: none;
+    }
+  }
+</style>

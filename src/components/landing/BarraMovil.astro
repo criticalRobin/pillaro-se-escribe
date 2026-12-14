@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Boton from '../ui/Boton.astro';
+import Contador from '../ui/Contador.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data'];
+}
+
+const { contador, llamado } = Astro.props.textos;
+---
+
+<section class="barra sobre-oscuro" aria-label={llamado} data-solo-fase="abierta cerrada">
+  <Contador textos={contador} forma="linea" />
+  <Boton href="/postular" variante="ambar" soloFase="abierta" class="llamado">
+    {llamado}
+  </Boton>
+</section>
+
+<style>
+  .barra {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .barra {
+      position: sticky;
+      bottom: 0;
+      z-index: var(--capa-barra-movil);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--esp-12);
+      padding: var(--esp-10) var(--esp-16) var(--esp-12);
+      background: var(--color-vino);
+      box-shadow: var(--filo-barra-movil);
+      color: var(--color-crema);
+    }
+
+    .barra :global(.llamado) {
+      min-height: var(--toque-medio);
+      padding: var(--esp-10) var(--esp-20);
+      font-size: var(--texto-14);
+    }
+  }
+
+  /* En las pantallas más angostas el botón no cabe con su relleno completo. */
+  @media (max-width: 359px) {
+    .barra :global(.llamado) {
+      padding-inline: var(--esp-14);
+    }
+  }
+</style>

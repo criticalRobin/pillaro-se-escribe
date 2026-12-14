@@ -1,0 +1,117 @@
+---
+/**
+ * Jurado y auspiciantes mientras no se confirman.
+ * El diseño solo define este estado; cuando haya nombres o logos hay que pedir el otro.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { CORREO_CONTACTO } from '@/config/concurso';
+import Icono from '../ui/Icono.astro';
+import Subrayado from '../ui/Subrayado.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['proximamente'];
+}
+
+const { seccion, titulo, jurado, auspiciantes } = Astro.props.textos;
+---
+
+<section class="seccion seccion-continua" aria-label={seccion}>
+  <div class="contenedor">
+    <div class="rejilla-2">
+      <div class="tarjeta recorte-jurado">
+        <p class="etiqueta">{jurado.etiqueta}</p>
+        <h2 class="titulo">{titulo}</h2>
+        <Subrayado />
+        <p class="texto">{jurado.texto}</p>
+        <div class="huecos" aria-hidden="true">
+          {Array.from({ length: 4 }, () => (
+            <span class="persona">
+              <Icono nombre="personas" tamano={26} />
+            </span>
+          ))}
+        </div>
+      </div>
+      <div class="tarjeta recorte-auspiciantes">
+        <p class="etiqueta">{auspiciantes.etiqueta}</p>
+        <h2 class="titulo">{titulo}</h2>
+        <Subrayado />
+        <p class="texto">
+          {auspiciantes.texto} <a href={`mailto:${CORREO_CONTACTO}`}>{CORREO_CONTACTO}</a>.
+        </p>
+        <div class="huecos" aria-hidden="true">
+          {Array.from({ length: 3 }, () => (
+            <span class="logo">{auspiciantes.hueco}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-18);
+    padding: var(--esp-40) var(--esp-40) var(--esp-44);
+    background: var(--color-pergamino);
+    text-align: center;
+  }
+
+  /* Sobre pergamino, el ocre del diseño queda en 3,9:1. El vino es el que usa en Premios. */
+  .tarjeta .etiqueta {
+    color: var(--color-vino);
+  }
+
+  .titulo {
+    color: var(--color-vino);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-proximamente);
+    line-height: 1.1;
+  }
+
+  .texto {
+    max-width: var(--ancho-nota);
+  }
+
+  .huecos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--esp-16);
+  }
+
+  .persona,
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--borde) dashed var(--color-vino);
+    background: var(--color-crema);
+    color: var(--color-vino);
+  }
+
+  .persona {
+    width: var(--circulo-72);
+    height: var(--circulo-72);
+    border-radius: var(--radio-circulo);
+  }
+
+  .logo {
+    width: var(--hueco-logo-ancho);
+    height: var(--hueco-logo-alto);
+    border-radius: var(--radio-12);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-12);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 760px) {
+    .tarjeta {
+      padding: var(--esp-32) var(--esp-22) var(--esp-34);
+    }
+  }
+</style>

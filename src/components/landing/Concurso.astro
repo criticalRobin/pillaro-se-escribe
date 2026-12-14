@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
+import FotoEnmarcada from '../ui/FotoEnmarcada.astro';
+import Icono from '../ui/Icono.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data']['concurso'];
+}
+
+const { etiqueta, titulo, texto, publico, foto } = Astro.props.textos;
+---
+
+<section class="seccion" id="concurso" aria-labelledby="titulo-concurso">
+  <div class="contenedor">
+    <div class="rejilla-2 al-centro">
+      <div>
+        <EncabezadoSeccion id="titulo-concurso" recorte="h2-concurso" {etiqueta} {titulo} />
+        <p class="entradilla">{texto}</p>
+        <div class="publico">
+          {publico.map((grupo) => (
+            <div class="grupo">
+              <div class="circulo-icono">
+                <Icono nombre={grupo.icono} tamano={26} />
+              </div>
+              <div>
+                <p class="titulo-3">{grupo.titulo}</p>
+                <p>{grupo.texto}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <FotoEnmarcada recorte="foto-concurso" giro="concurso" leyenda={foto.leyenda}>
+        <Picture
+          class="foto"
+          src={foto.imagen}
+          alt={foto.alt}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[400, 640, 960]}
+          sizes="(max-width: 760px) 100vw, 560px"
+        />
+      </FotoEnmarcada>
+    </div>
+  </div>
+</section>
+
+<style>
+  .publico {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-14);
+    margin-top: var(--esp-28);
+  }
+
+  .grupo {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--esp-16);
+    padding: var(--esp-22) var(--esp-24);
+    border-radius: var(--radio-18);
+    background: var(--color-pergamino);
+  }
+
+  .seccion :global(.foto) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 40% 50%;
+  }
+</style>

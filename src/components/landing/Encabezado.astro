@@ -1,0 +1,197 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Boton from '../ui/Boton.astro';
+import Icono from '../ui/Icono.astro';
+import Logo from '../ui/Logo.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data'];
+}
+
+const { marca, menu, llamado } = Astro.props.textos;
+---
+
+<header class="encabezado">
+  <div class="barra">
+    <Logo nombre={marca.nombre} etiqueta={marca.enlaceInicio} />
+    <nav class="menu" aria-label={menu.principal}>
+      {menu.enlaces.map(({ texto, ancla }) => (
+        <a href={`#${ancla}`}>{texto}</a>
+      ))}
+    </nav>
+    <Boton href="/postular" forma="chico" soloFase="abierta" class="llamado">
+      {llamado}
+    </Boton>
+    <button
+      class="hamburguesa"
+      type="button"
+      aria-label={menu.abrir}
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      data-abrir={menu.abrir}
+      data-cerrar={menu.cerrar}
+    >
+      <Icono nombre="menu" tamano={24} grosor={2} class="icono-abrir" />
+      <Icono nombre="cerrar" tamano={24} grosor={2} class="icono-cerrar" />
+    </button>
+  </div>
+  <nav class="menu-movil" id="menu-movil" aria-label={menu.movil} hidden>
+    {menu.enlaces.map(({ texto, ancla }) => (
+      <a href={`#${ancla}`}>
+        {texto}
+        <Icono nombre="flecha" tamano={20} grosor={2} class="flecha" />
+      </a>
+    ))}
+    <div class="menu-llamado" data-solo-fase="abierta">
+      <Boton href="/postular" forma="bloque" icono="flecha">
+        {llamado}
+      </Boton>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.hamburguesa');
+  const menu = document.getElementById('menu-movil');
+
+  if (boton && menu) {
+    const mostrar = (abierto: boolean): void => {
+      menu.hidden = !abierto;
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.setAttribute(
+        'aria-label',
+        (abierto ? boton.dataset.cerrar : boton.dataset.abrir) ?? '',
+      );
+    };
+
+    boton.addEventListener('click', () => mostrar(Boolean(menu.hidden)));
+    menu.addEventListener('click', ({ target }) => {
+      if (target instanceof Element && target.closest('a')) mostrar(false);
+    });
+    document.addEventListener('keydown', ({ key }) => {
+      if (key === 'Escape' && !menu.hidden) {
+        mostrar(false);
+        boton.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .encabezado {
+    position: sticky;
+    top: 0;
+    z-index: var(--capa-encabezado);
+    border-bottom: var(--borde-fino) solid var(--color-pergamino);
+    background: var(--color-crema);
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-24);
+    max-width: var(--ancho-encabezado);
+    height: var(--alto-encabezado);
+    margin: 0 auto;
+    padding: 0 var(--esp-40);
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-20);
+  }
+
+  .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque);
+    color: var(--color-tinta);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-12);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .menu a:hover {
+    color: var(--color-vino);
+  }
+
+  .hamburguesa {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--toque-medio);
+    height: var(--toque-medio);
+    padding: 0;
+    border: var(--borde) solid var(--color-vino);
+    border-radius: var(--radio-12);
+    background: var(--color-crema);
+    color: var(--color-vino);
+    cursor: pointer;
+  }
+
+  .hamburguesa[aria-expanded='false'] :global(.icono-cerrar),
+  .hamburguesa[aria-expanded='true'] :global(.icono-abrir) {
+    display: none;
+  }
+
+  .menu-movil {
+    display: none;
+  }
+
+  /*
+   * El diseño corta en 1180 px, pero el menú completo necesita 1320 px más la barra de
+   * desplazamiento: entre ambos anchos se saldría de la pantalla.
+   */
+  @media (max-width: 1340px) {
+    .menu,
+    .barra :global(.llamado) {
+      display: none;
+    }
+
+    .hamburguesa {
+      display: flex;
+    }
+
+    .menu-movil:not([hidden]) {
+      display: block;
+      padding: var(--esp-8) var(--esp-20) var(--esp-20);
+      border-bottom: var(--borde-fino) solid var(--color-pergamino);
+      background: var(--color-crema);
+    }
+
+    .menu-movil > a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--toque-grande);
+      border-bottom: var(--borde-fino) solid var(--color-pergamino);
+      color: var(--color-tinta);
+      font-family: var(--fuente-titulos);
+      font-weight: 800;
+      font-size: var(--texto-16);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .menu-movil :global(.flecha) {
+      color: var(--color-vino);
+    }
+
+    .menu-llamado {
+      padding-top: var(--esp-16);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .barra {
+      padding: 0 var(--esp-16);
+    }
+  }
+</style>

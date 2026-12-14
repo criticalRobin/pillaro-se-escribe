@@ -1,0 +1,174 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CORREO_CONTACTO, REDES } from '@/config/concurso';
+import Icono from '../ui/Icono.astro';
+import Logo from '../ui/Logo.astro';
+
+interface Props {
+  textos: CollectionEntry<'paginas'>['data'];
+}
+
+const { marca, pie } = Astro.props.textos;
+const redes = REDES.filter(({ url }) => url !== null);
+---
+
+<footer class="pie sobre-oscuro">
+  <div class="contenedor">
+    <div class="columnas">
+      <div class="presentacion">
+        <Logo nombre={marca.nombre} etiqueta={marca.enlaceInicio} tono="claro" />
+        <p class="descripcion">{pie.descripcion}</p>
+      </div>
+      <div>
+        <p class="titulo">{pie.contacto}</p>
+        <div class="enlaces">
+          <a href={`mailto:${CORREO_CONTACTO}`}>
+            <Icono nombre="correo" tamano={20} class="icono-pie" />
+            {CORREO_CONTACTO}
+          </a>
+          <a href="/bases">
+            <Icono nombre="documento" tamano={20} class="icono-pie" />
+            {pie.bases}
+          </a>
+          <a href="/privacidad">
+            <Icono nombre="informacion" tamano={20} class="icono-pie" />
+            {pie.privacidad}
+          </a>
+        </div>
+      </div>
+      {redes.length > 0 && (
+        <div>
+          <p class="titulo">{pie.redes}</p>
+          <div class="redes">
+            {redes.map(({ nombre, url }) => (
+              <a href={url}>{nombre}</a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+    <p class="lema">{pie.lema}</p>
+    <div class="cierre">
+      <span>{pie.derechos}</span>
+      <span>{pie.cierre}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding: var(--esp-64) 0 var(--esp-40);
+    background: var(--color-vino-oscuro);
+    color: var(--color-crema);
+  }
+
+  .columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--esp-40);
+  }
+
+  .presentacion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--esp-16);
+  }
+
+  .descripcion {
+    max-width: var(--ancho-pie);
+  }
+
+  .titulo {
+    margin-bottom: var(--esp-12);
+    color: var(--color-ambar);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: var(--texto-13);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .enlaces {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+  }
+
+  .enlaces a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-10);
+    min-height: var(--toque);
+    color: var(--color-crema);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .enlaces :global(.icono-pie) {
+    color: var(--color-ambar);
+  }
+
+  .redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-10);
+  }
+
+  .redes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque);
+    padding: var(--esp-8) var(--esp-16);
+    border: var(--borde) solid var(--color-crema-50);
+    border-radius: var(--radio-pildora);
+    color: var(--color-crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: var(--texto-13);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .enlaces a:hover,
+  .redes a:hover {
+    color: var(--color-ambar);
+  }
+
+  .lema {
+    max-width: var(--ancho-lema-pie);
+    margin: var(--esp-48) auto 0;
+    font-family: var(--fuente-manuscrita);
+    font-size: var(--texto-lema-pie);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .cierre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--esp-16);
+    margin-top: var(--esp-40);
+    padding-top: var(--esp-22);
+    border-top: var(--borde-fino) solid var(--color-crema-25);
+    font-size: var(--texto-15);
+  }
+
+  @media (max-width: 760px) {
+    /* Abajo queda sitio para la barra fija. */
+    .pie {
+      padding: var(--esp-48) 0 var(--esp-120);
+    }
+
+    .columnas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--esp-32);
+    }
+
+    .lema {
+      margin-top: var(--esp-36);
+    }
+  }
+</style>
