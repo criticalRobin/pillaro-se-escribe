@@ -1,0 +1,279 @@
+---
+/**
+ * Fachada del Teatro Municipal en la mañana de la gala. Dibujo propio, sin calcar ninguna foto.
+ * Ocupa el lugar de la foto de la gala hasta que haya una propia o cedida.
+ */
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+
+/** Altura de las hiladas de piedra y límites verticales del edificio. */
+const HILADA = 14;
+const TECHO = 152;
+const SUELO = 432;
+
+/** Piedras de una columna: hiladas partidas en dos, con la junta alternada. */
+function piedras(x: number, ancho: number) {
+  const filas = Math.ceil((SUELO - TECHO) / HILADA);
+  return Array.from({ length: filas }, (_, fila) => {
+    const junta = Math.round(ancho * [0.4, 0.62, 0.5, 0.7][fila % 4]!);
+    const y = TECHO + fila * HILADA;
+    return [
+      { x: x + 1, y: y + 1, ancho: junta - 2, oscura: fila % 5 === 1 },
+      { x: x + junta + 1, y: y + 1, ancho: ancho - junta - 2, oscura: fila % 4 === 2 },
+    ];
+  }).flat();
+}
+
+const columnas = [
+  { x: 22, ancho: 20 },
+  { x: 102, ancho: 28 },
+  { x: 270, ancho: 28 },
+  { x: 358, ancho: 20 },
+];
+
+/** Vidrios altos de las alas: dos por piso, tres pisos. */
+const vidrios = [176, 262, 348].flatMap((y) => [50, 76, 306, 332].map((x) => ({ x, y })));
+
+const ventanas = [184, 270].flatMap((y) => [148, 212].map((x) => ({ x, y })));
+
+/** Banderines colgados de la cuerda del techo: x, y y color. */
+const banderines = [
+  [26, 115, 'rojo'],
+  [55, 124, 'azul'],
+  [84, 131, 'vino'],
+  [113, 136, 'amarillo'],
+  [142, 140, 'rojo'],
+  [171, 142, 'azul'],
+  [200, 143, 'vino'],
+  [229, 142, 'amarillo'],
+  [258, 140, 'rojo'],
+  [287, 136, 'azul'],
+  [316, 131, 'vino'],
+  [345, 124, 'amarillo'],
+  [374, 115, 'rojo'],
+] as const;
+
+const confeti = [
+  [28, 34, 20, 'azul'],
+  [64, 56, -30, 'crema'],
+  [100, 28, 45, 'rojo'],
+  [112, 78, 15, 'vino'],
+  [146, 44, -40, 'azul'],
+  [188, 24, 60, 'crema'],
+  [204, 70, 10, 'rojo'],
+  [20, 84, -15, 'vino'],
+  [238, 46, 70, 'azul'],
+  [262, 22, 35, 'vino'],
+  [264, 74, 50, 'rojo'],
+  [372, 24, -20, 'azul'],
+] as const;
+---
+
+<svg class="teatro" role="img" aria-label={alt} viewBox="0 0 400 500">
+  <rect class="cielo" width="400" height="500"></rect>
+  <circle class="halo" cx="322" cy="66" r="40"></circle>
+  <circle class="crema" cx="322" cy="66" r="27"></circle>
+  <path class="ocre" d="M0 150 52 92 92 128 150 70 214 126 262 92 330 150 400 118V440H0Z"></path>
+  <path class="crema" d="M150 70 130 89 141 95 150 88 160 96 170 88Z"></path>
+
+  {confeti.map(([x, y, giro, tono]) => (
+    <rect
+      class={tono}
+      {x}
+      {y}
+      width="9"
+      height="4"
+      rx="1"
+      transform={`rotate(${giro} ${x} ${y})`}
+    />
+  ))}
+
+  {/* Fachada */}
+  <rect class="crema" x="22" y={TECHO} width="356" height={SUELO - TECHO}></rect>
+  <path class="linea-muro" d="M42 252H102M42 338H102M298 252H358M298 338H358M200 168V346"></path>
+  {columnas.map(({ x, ancho }) => (
+    <g>
+      <rect class="ocre" {x} y={TECHO} width={ancho} height={SUELO - TECHO} />
+      {piedras(x, ancho).map((piedra) => (
+        <rect
+          class={piedra.oscura ? 'ambar' : 'pergamino'}
+          x={piedra.x}
+          y={piedra.y}
+          width={piedra.ancho}
+          height={HILADA - 2}
+          rx="2"
+        />
+      ))}
+    </g>
+  ))}
+  <rect class="pergamino" x="14" y="146" width="372" height="18"></rect>
+  <rect class="ocre" x="14" y="162" width="372" height="4"></rect>
+  <path class="cable" d="M14 112Q200 174 386 112"></path>
+  <path class="poste" d="M14 146V110M386 146V110"></path>
+  {banderines.map(([x, y, tono]) => (
+    <path class={tono} d={`M${x - 9} ${y}H${x + 9}L${x} ${y + 20}Z`} />
+  ))}
+
+  {/* Alas: vidrios altos */}
+  {vidrios.map(({ x, y }) => (
+    <g>
+      <rect class="ocre" {x} {y} width="18" height="64" />
+      <rect class="azul" x={x + 2} y={y + 2} width="14" height="60" />
+      <path
+        class="brillo"
+        d={`M${x + 2} ${y + 26} ${x + 16} ${y + 10}V${y + 20}L${x + 2} ${y + 36}Z`}
+      />
+    </g>
+  ))}
+
+  {/* Cuerpo central: ventanas con toldo */}
+  {ventanas.map(({ x, y }) => (
+    <g>
+      <rect class="vino" {x} {y} width="40" height="58" />
+      <rect class="azul" x={x + 3} y={y + 3} width="34" height="52" />
+      <path
+        class="marco-ventana"
+        d={`M${x + 20} ${y + 3}V${y + 55}M${x + 3} ${y + 34}H${x + 37}`}
+      />
+      <path class="rojo" d={`M${x} ${y - 4}H${x + 40}L${x + 45} ${y + 11}H${x - 5}Z`} />
+      <rect class="pergamino" x={x - 6} y={y + 58} width="52" height="6" />
+      <rect class="ocre" x={x - 6} y={y + 64} width="52" height="2" />
+    </g>
+  ))}
+
+  {/* Entrada: puertas abiertas bajo el alero */}
+  <rect class="vino-oscuro" x="130" y="356" width="140" height="76"></rect>
+  <rect class="ambar" x="152" y="362" width="96" height="70"></rect>
+  <path class="amarillo" d="M172 432V394a28 28 0 0 1 56 0v38Z"></path>
+  <path class="rojo" d="M152 362h24c0 26-8 44-24 52ZM248 362h-24c0 26 8 44 24 52Z"></path>
+  <path class="vino" d="M130 356 152 364V432L130 440ZM270 356 248 364V432L270 440Z"></path>
+  <path class="filo-puerta" d="M136 368 146 371V424L136 428ZM264 368 254 371V424L264 428Z"></path>
+  <rect class="pergamino" x="96" y="344" width="208" height="12"></rect>
+  <rect class="ocre" x="96" y="355" width="208" height="3"></rect>
+
+  {/* Calle y alfombra */}
+  <rect class="ambar" y={SUELO} width="400" height="68"></rect>
+  <rect class="ocre" y={SUELO} width="400" height="5"></rect>
+  <path class="crema" d="M160 432H240L278 500H122Z"></path>
+  <path class="rojo" d="M165 432H235L270 500H130Z"></path>
+
+  {/* Público: una pareja, un diablo con careta y plumas, y una familia */}
+  <g class="vino-oscuro contorno-claro">
+    <path d="M52 484c0-30 4-42 14-42s14 12 14 42Z"></path>
+    <circle cx="66" cy="433" r="8"></circle>
+    <path d="M80 484c-1-26 4-38 12-38s16 14 18 38Z"></path>
+    <circle cx="92" cy="437" r="7.5"></circle>
+    <path d="M318 484c0-30 4-42 14-42s14 12 14 42Z"></path>
+    <circle cx="332" cy="433" r="8"></circle>
+    <path d="M346 484c0-18 3-26 9-26s9 8 9 26Z"></path>
+    <circle cx="355" cy="451" r="6.5"></circle>
+  </g>
+  <g>
+    <path class="azul" d="M290 424c-12-8-14-22-9-32 8 8 12 20 12 32Z"></path>
+    <path class="amarillo" d="M294 423c-5-12-3-26 3-35 6 9 7 24 3 35Z"></path>
+    <path class="azul" d="M300 424c0-12 5-24 13-32 5 10 2 24-9 32Z"></path>
+    <path class="rojo contorno" d="M280 486c0-32 6-44 17-44s17 12 17 44Z"></path>
+    <path class="amarillo" d="M281 474h32l1 5h-34Z"></path>
+    <path
+      class="crema contorno"
+      d="M288 428c-8-1-11-7-10-14 3 5 7 7 12 8ZM306 428c8-1 11-7 10-14-3 5-7 7-12 8Z"
+    ></path>
+    <path class="rojo contorno" d="M286 425c0-6 22-6 22 0 0 12-5 20-11 20s-11-8-11-20Z"></path>
+    <circle class="amarillo" cx="293" cy="430" r="2"></circle>
+    <circle class="amarillo" cx="301" cy="430" r="2"></circle>
+    <path class="crema" d="M291 437h12l-2 4h-8Z"></path>
+  </g>
+</svg>
+
+<style>
+  .teatro {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .cielo {
+    fill: var(--color-ambar);
+  }
+
+  .vino-oscuro {
+    fill: var(--color-vino-oscuro);
+  }
+
+  .vino {
+    fill: var(--color-vino);
+  }
+
+  .rojo {
+    fill: var(--color-rojo-careta);
+  }
+
+  .ambar {
+    fill: var(--color-ambar);
+  }
+
+  .ocre {
+    fill: var(--color-ocre);
+  }
+
+  .pergamino {
+    fill: var(--color-pergamino);
+  }
+
+  .crema {
+    fill: var(--color-crema);
+  }
+
+  .azul {
+    fill: var(--color-pluma-azul);
+  }
+
+  .amarillo {
+    fill: var(--color-pluma-amarilla);
+  }
+
+  .brillo {
+    fill: var(--color-crema-50);
+  }
+
+  .halo {
+    fill: var(--color-crema-50);
+  }
+
+  .linea-muro,
+  .cable,
+  .poste,
+  .marco-ventana,
+  .filo-puerta {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .linea-muro {
+    stroke: var(--color-pergamino);
+  }
+
+  .cable,
+  .poste,
+  .filo-puerta {
+    stroke: var(--color-ocre);
+  }
+
+  .marco-ventana {
+    stroke: var(--color-crema);
+  }
+
+  .contorno {
+    stroke: var(--color-vino-oscuro);
+    stroke-width: 1.5;
+  }
+
+  .contorno-claro {
+    stroke: var(--color-crema);
+    stroke-width: 1.5;
+  }
+</style>

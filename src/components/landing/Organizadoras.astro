@@ -33,8 +33,9 @@ const organizadoras = (await getCollection('organizadoras')).sort(
               alt={rellenar(alt, { nombre: data.nombre })}
               formats={['avif']}
               fallbackFormat="webp"
-              widths={[148, 296]}
+              widths={[296, 444]}
               sizes="148px"
+              quality={80}
             />
           </div>
           <h3 class="nombre">{data.nombre}</h3>

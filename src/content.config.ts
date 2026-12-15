@@ -111,7 +111,7 @@ const paginas = defineCollection({
         boton: z.string(),
         programaTitulo: z.string(),
         programa: z.array(z.string()),
-        fotoPendiente: z.string(),
+        ilustracionAlt: z.string(),
       }),
       organizadoras: encabezado.extend({ alt: z.string() }),
       proximamente: z.object({

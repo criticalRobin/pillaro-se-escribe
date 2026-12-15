@@ -4,7 +4,7 @@
     "orden": 1,
     "nombre": "Scarlett Brigitte Carrillo Haro",
     "cargo": "Reina del cantón 2026",
-    "imagen": "../assets/landing/scarlett-carrillo.webp"
+    "imagen": "../assets/landing/scarlett-carrillo-retrato.webp"
   },
   {
     "id": "karen-tamay",
@@ -18,6 +18,6 @@
     "orden": 3,
     "nombre": "María Belén Tite Haro",
     "cargo": "Organizadora",
-    "imagen": "../assets/landing/maria-belen-tite.webp"
+    "imagen": "../assets/landing/maria-belen-tite-retrato.webp"
   }
 ]

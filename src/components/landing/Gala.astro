@@ -7,12 +7,13 @@ import EncabezadoSeccion from '../ui/EncabezadoSeccion.astro';
 import FotoEnmarcada from '../ui/FotoEnmarcada.astro';
 import Icono from '../ui/Icono.astro';
 import Salpicadura from '../ui/Salpicadura.astro';
+import IlustracionTeatro from './IlustracionTeatro.astro';
 
 interface Props {
   textos: CollectionEntry<'paginas'>['data']['gala'];
 }
 
-const { etiqueta, titulo, lugar, boton, programaTitulo, programa, fotoPendiente } =
+const { etiqueta, titulo, lugar, boton, programaTitulo, programa, ilustracionAlt } =
   Astro.props.textos;
 ---
 
@@ -48,8 +49,8 @@ const { etiqueta, titulo, lugar, boton, programaTitulo, programa, fotoPendiente 
         </ol>
       </div>
       <FotoEnmarcada recorte="foto-gala" giro="gala">
-        {/* TODO: falta la foto del Teatro Municipal. El diseño trae este hueco. */}
-        <div class="hueco">{fotoPendiente}</div>
+        {/* TODO: cambiar por una foto propia o cedida del Teatro Municipal, como pide el diseño. */}
+        <IlustracionTeatro alt={ilustracionAlt} />
       </FotoEnmarcada>
     </div>
   </div>
@@ -130,20 +131,5 @@ const { etiqueta, titulo, lugar, boton, programaTitulo, programa, fotoPendiente 
   .momento {
     font-weight: 600;
     font-size: var(--texto-programa);
-  }
-
-  .hueco {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    padding: var(--esp-12);
-    border: var(--borde) dashed var(--color-vino);
-    background: var(--color-crema);
-    color: var(--color-vino);
-    font-weight: 600;
-    font-size: var(--texto-15);
-    text-align: center;
   }
 </style>
