@@ -2,8 +2,8 @@
   {
     "id": "diablos",
     "orden": 1,
-    "nombre": "Diablos",
-    "texto": "Con careta, cuernos y látigo, bailan en las calles y son el alma de la fiesta.",
+    "nombre": "El Diablo",
+    "texto": "Es el personaje central, baila alrededor de la comparsa abriendo paso y asustando de forma pícara al público al grito de “¡Achachay!”. Viste trajes coloridos con flecos, coronilla y una máscara artesanal elaborada con capas de papel y engrudo, adornada con cuernos reales o de fantasía.",
     "imagen": "../assets/landing/personaje-diablo.webp",
     "alt": "Diablo con careta de cuernos, traje rojo y látigo",
     "encuadre": "15"
@@ -11,8 +11,8 @@
   {
     "id": "parejas",
     "orden": 2,
-    "nombre": "Parejas de línea",
-    "texto": "Hombres y mujeres elegantes que bailan en filas, marcando el paso de la comparsa.",
+    "nombre": "Las Parejas de Línea",
+    "texto": "Son el eje central de cada partida. Representan a la clase alta, bailan formando dos columnas ordenadas al son de sanjuanitos y pasacalles. Los hombres visten pantalón formal, camisa blanca, sombrero decorado y careta de malla; las mujeres lucen vestidos elegantes, pañuelos de seda y careta de malla.",
     "imagen": "../assets/landing/personaje-pareja-de-linea.webp",
     "alt": "Pareja de línea bailando con trajes tradicionales",
     "encuadre": "40"
@@ -20,8 +20,8 @@
   {
     "id": "guarichas",
     "orden": 3,
-    "nombre": "Guarichas",
-    "texto": "Personajes con careta y vestido colorido que acompañan a la partida.",
+    "nombre": "La Guaricha",
+    "texto": "Representa una sátira a la mujer libertina o madre soltera que busca al padre de su hijo entre los espectadores. Generalmente interpretada por hombres vestidos con ropa femenina antigua, sombrero, careta de malla y carga una muñeca en un brazo haciendo alusión a su “guagua”.",
     "imagen": "../assets/landing/personaje-guaricha.webp",
     "alt": "Guaricha con careta de malla pintada y vestido de cintas",
     "encuadre": "30"
@@ -29,17 +29,35 @@
   {
     "id": "capariches",
     "orden": 4,
-    "nombre": "Capariches",
-    "texto": "Barrenderos que abren el camino a la comparsa con sus escobas.",
+    "nombre": "El Capariche",
+    "texto": "Imita a los antiguos barrenderos de la ciudad. Va al frente de la comparsa vestido con pantalón blanco, poncho rojo, sombrero y careta. Con una escoba de ramas barre simbólicamente las calles y los pies de los espectadores para limpiar el camino y abrir paso al desfile.",
     "imagen": "../assets/landing/personaje-capariche.webp",
     "alt": "Capariche con careta, poncho y escoba",
     "encuadre": "25"
   },
   {
-    "id": "musicos",
+    "id": "cabecilla",
     "orden": 5,
-    "nombre": "Músicos",
-    "texto": "La banda de pueblo que pone el ritmo a toda la celebración.",
+    "nombre": "El Cabecilla",
+    "texto": "Es el líder y organizador comunitario de cada partida. Coordina con meses de anticipación la contratación de la banda, los ensayos y la logística, además de guiar el orden y mantener viva la transmisión de la tradición en su parroquia o barrio.",
+    "imagen": "../assets/landing/personaje-cabecilla.webp",
+    "alt": "Cabecilla de una partida, con boina y chaleco de lana",
+    "encuadre": "50"
+  },
+  {
+    "id": "chorizo",
+    "orden": 6,
+    "nombre": "El Chorizo o Payaso",
+    "texto": "Personaje picaresco presente en varias comparsas que acompaña el recorrido haciendo bromas, recitando coplas y jugando con los espectadores.",
+    "imagen": "../assets/landing/personaje-chorizo.webp",
+    "alt": "Chorizo con careta de payaso y traje de colores en el desfile",
+    "encuadre": "25"
+  },
+  {
+    "id": "musicos",
+    "orden": 7,
+    "nombre": "La Banda de Pueblo",
+    "texto": "Es el motor musical de la comparsa. Cada partida desfila con su propia banda de músicos de viento y percusión que interpreta ritmos tradicionales ecuatorianos sin descanso mientras los diablos corean “¡Banda!” cada vez que la música se detiene.",
     "imagen": "../assets/landing/personaje-musicos.webp",
     "alt": "Banda municipal de Santiago de Píllaro tocando en la fiesta",
     "encuadre": "50"

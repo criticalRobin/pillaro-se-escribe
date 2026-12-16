@@ -138,8 +138,7 @@
   --alto-encabezado: 80px;
   --alto-cenefa: 30px;
   --alto-barra: 64px;
-  --hero-imagen-alto: 660px;
-  --hero-imagen-ancho: 440px;
+  --hero-imagen-alto: 800px;
   --contador-bloque: 92px;
   --circulo-36: 36px;
   --circulo-40: 40px;
@@ -328,7 +327,8 @@
     --pluma-formulario-alto: 38px;
     --pluma-logo-formulario-ancho: 20px;
     --pluma-logo-formulario-alto: 32px;
-    --hero-imagen-alto: 300px;
+    --hero-imagen-alto: 380px;
+    --hero-imagen-ancho: 310px;
     --hueco-logo-ancho: 96px;
     --pluma-titulo-ancho: 33px;
     --pluma-titulo-alto: 54px;

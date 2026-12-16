@@ -69,13 +69,15 @@ const textoGala = rellenar(hero.gala, {
         </div>
       </div>
       <div class="arte">
-        <div class="mancha recorte-hero-mancha"></div>
+        <div class="resplandor"></div>
         <Picture
           class="imagen"
           src={hero.imagen}
           alt={hero.alt}
           formats={['avif']}
           fallbackFormat="webp"
+          widths={[380, 560, 760, 1000]}
+          sizes="(max-width: 760px) 320px, 480px"
           loading="eager"
           fetchpriority="high"
         />
@@ -189,29 +191,28 @@ const textoGala = rellenar(hero.gala, {
     text-transform: uppercase;
   }
 
+  /* El cacho sale cortado por arriba en la ilustración: la figura nace pegada al encabezado. */
   .arte {
     position: relative;
+    align-self: start;
     display: flex;
     justify-content: center;
+    height: var(--hero-imagen-alto);
+    margin-top: calc(-1 * var(--esp-56));
   }
 
-  .mancha {
+  .resplandor {
     position: absolute;
-    top: var(--esp-60);
-    right: calc(-1 * var(--esp-40));
-    width: 78%;
-    height: 78%;
-    background: var(--color-vino);
+    inset: 0 -30%;
+    background: radial-gradient(closest-side, var(--color-pergamino), transparent);
   }
 
   .arte :global(.imagen) {
     position: relative;
+    flex: none;
     display: block;
-    width: 100%;
-    max-width: var(--hero-imagen-ancho);
-    height: var(--hero-imagen-alto);
-    object-fit: cover;
-    object-position: 50% 0;
+    width: auto;
+    height: 100%;
   }
 
   .hero :global(.toque-izquierdo) {
@@ -223,8 +224,8 @@ const textoGala = rellenar(hero.gala, {
   }
 
   .hero :global(.toque-arriba) {
-    top: var(--esp-18);
-    right: 4%;
+    top: var(--esp-40);
+    left: 42%;
     width: var(--adorno-56);
     height: var(--adorno-56);
     transform: rotate(30deg);
@@ -250,19 +251,30 @@ const textoGala = rellenar(hero.gala, {
 
     .arte {
       order: -1;
+      justify-content: flex-end;
+      overflow: hidden;
       margin: 0 calc(-1 * var(--margen-lateral));
     }
 
-    .mancha {
-      top: var(--esp-40);
-      right: calc(-1 * var(--esp-30));
-      width: 60%;
-      height: 70%;
+    .resplandor {
+      left: auto;
+      right: 0;
+      width: calc(var(--hero-imagen-ancho) * 1.25);
     }
 
+    /* El costado desvanecido queda fuera de la pantalla y el pie se funde detrás del título. */
     .arte :global(.imagen) {
-      max-width: none;
-      object-position: 50% 12%;
+      width: var(--hero-imagen-ancho);
+      margin-right: calc(-1 * var(--esp-22));
+      object-fit: cover;
+      object-position: 50% 36%;
+      mask-image: linear-gradient(to top, transparent, black 22%);
+    }
+
+    .hero :global(.toque-arriba) {
+      top: var(--esp-8);
+      right: var(--esp-120);
+      left: auto;
     }
 
     .texto {
