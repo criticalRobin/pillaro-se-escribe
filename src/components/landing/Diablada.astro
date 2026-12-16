@@ -47,8 +47,8 @@ const personajes = (await getCollection('personajes')).sort((a, b) => a.data.ord
               alt={data.alt}
               formats={['avif']}
               fallbackFormat="webp"
-              widths={[220, 400]}
-              sizes="(max-width: 760px) 45vw, 204px"
+              widths={[260, 400, 520]}
+              sizes="(max-width: 760px) 45vw, 260px"
             />
           </div>
           <h3 class="nombre">{data.nombre}</h3>
@@ -94,14 +94,20 @@ const personajes = (await getCollection('personajes')).sort((a, b) => a.data.ord
 
   .personajes {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--esp-20);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--esp-32) var(--esp-20);
   }
 
   .personaje {
     display: flex;
     flex-direction: column;
     gap: var(--esp-12);
+    grid-column: span 2;
+  }
+
+  /* Siete personajes: cuatro arriba y tres centrados abajo. */
+  .personaje:nth-child(5) {
+    grid-column: 2 / span 2;
   }
 
   .papel {
@@ -149,7 +155,12 @@ const personajes = (await getCollection('personajes')).sort((a, b) => a.data.ord
   @media (max-width: 760px) {
     .personajes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--esp-14);
+      gap: var(--esp-24) var(--esp-14);
+    }
+
+    .personaje,
+    .personaje:nth-child(5) {
+      grid-column: auto;
     }
 
     .personaje:last-child {
