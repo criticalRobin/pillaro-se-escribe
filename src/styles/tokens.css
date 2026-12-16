@@ -138,8 +138,7 @@
   --alto-encabezado: 80px;
   --alto-cenefa: 30px;
   --alto-barra: 64px;
-  --hero-imagen-alto: 660px;
-  --hero-imagen-ancho: 580px;
+  --hero-imagen-alto: 800px;
   --contador-bloque: 92px;
   --circulo-36: 36px;
   --circulo-40: 40px;
@@ -242,7 +241,6 @@
   --radio-circulo: 50%;
 
   /* Anillos y sombras */
-  --sombra-careta: 0 18px 22px var(--color-tinta-28);
   --anillo-paso: 0 0 0 8px var(--color-crema);
   --anillo-etapa: 0 0 0 6px var(--color-ambar);
   --anillo-retrato: 0 0 0 4px var(--color-crema), 0 0 0 7px var(--color-ambar);
@@ -329,9 +327,8 @@
     --pluma-formulario-alto: 38px;
     --pluma-logo-formulario-ancho: 20px;
     --pluma-logo-formulario-alto: 32px;
-    --hero-imagen-alto: 300px;
-    --hero-careta-alto: 232px;
-    --sombra-careta: 0 8px 12px var(--color-tinta-28);
+    --hero-imagen-alto: 380px;
+    --hero-imagen-ancho: 310px;
     --hueco-logo-ancho: 96px;
     --pluma-titulo-ancho: 33px;
     --pluma-titulo-alto: 54px;

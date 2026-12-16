@@ -43,8 +43,8 @@
     "recepcion": "Recibimos obras {rango}, hasta las {hora}.",
     "gala": "{fecha} · {hora}",
     "enlaceBases": "Lee las bases",
-    "imagen": "../../assets/landing/hero-careta.webp",
-    "alt": "Careta negra de diablo de la Diablada Pillareña, con colmillos, cuernos pequeños y orejas pintadas de rojo, verde y amarillo"
+    "imagen": "../../assets/landing/hero-diablo-flyer.webp",
+    "alt": "Diablo de la Diablada Pillareña con careta negra pintada de colores, colmillos, grandes cuernos rojos y capa bordada"
   },
   "concurso": {
     "etiqueta": "El concurso",
